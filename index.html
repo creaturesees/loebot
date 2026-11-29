@@ -221,7 +221,9 @@ table.acc th { color: var(--muted); font-weight: 500; text-align: left; padding:
 table.acc td { padding: 11px 12px; border-bottom: 1px solid var(--rule); font-size: 16px; vertical-align: top; }
 table.acc td.sn { font-weight: 600; }
 table.acc .cty { display: none; }
-table.acc .cm { display: block; color: var(--muted); font-size: 14px; margin-top: 3px; }
+table.acc .cm { display: block; color: var(--muted); font-size: 14px; margin-top: 3px; padding-left: 20px; }
+table.acc .cm-sm { display: none; padding-left: 0; }
+table.acc td.kt { min-width: 230px; }
 table.acc td.st { box-shadow: inset 4px 0 0 var(--k, var(--off)); padding-left: 16px; }
 table.acc td.tm { white-space: nowrap; font-variant-numeric: tabular-nums; }
 table.acc .kd { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
@@ -282,6 +284,7 @@ footer a { color: var(--green-dark); font-weight: 600; text-decoration: none; }
   table.acc th, table.acc td { padding: 9px 6px; font-size: 14px; }
   table.acc td.st { padding-left: 10px; }
   table.acc td.sn { box-shadow: inset 4px 0 0 var(--k); padding-left: 10px; }
+  table.acc .cm-sm { display: block; }
   table.acc .cty { display: block; font-weight: 400; color: var(--muted); font-size: 13px; }
   .sel { max-width: 100%; }
   table.acc td.tm { white-space: normal; }
@@ -989,8 +992,8 @@ function renderAcc() {
   if (!rows.length) { body.innerHTML = `<div class="empty-msg">Зараз ${accFilter === "em" ? "аварійних " : ""}відключень${accCity ? ` (${esc(accCity)})` : ""} немає ✅</div>`; return; }
   body.innerHTML = `<table class="acc">
     <tr><th class="hide-sm">Населений пункт</th><th>Вулиця</th><th>Будинки</th><th class="hide-sm">Тип</th><th>Вимкнено</th><th>Орієнт. увімкнуть</th></tr>
-    ${rows.map(r => { const k = KINDS[r.kind]; return `<tr><td class="st hide-sm" style="--k:${k[1]}"${r.otg ? ` title="${esc(r.otg)} громада"` : ""}>${esc(r.city)}</td><td class="sn" style="--k:${k[1]}">${esc(r.street)}<small class="cty">${esc(r.city)}</small></td><td>${esc(r.houses.join(", ") || "—")}${r.comment ? `<small class="cm">${esc(r.comment)}</small>` : ""}</td>
-      <td class="hide-sm"><span class="kd"><i style="background:${k[1]}"></i>${esc(k[0])}</span></td><td class="tm">${esc(accTime(r.from))}</td><td class="tm">${esc(accTime(r.to))}</td></tr>`; }).join("")}
+    ${rows.map(r => { const k = KINDS[r.kind]; return `<tr><td class="st hide-sm" style="--k:${k[1]}"${r.otg ? ` title="${esc(r.otg)} громада"` : ""}>${esc(r.city)}</td><td class="sn" style="--k:${k[1]}">${esc(r.street)}<small class="cty">${esc(r.city)}</small></td><td>${esc(r.houses.join(", ") || "—")}${r.comment ? `<small class="cm cm-sm">${esc(r.comment)}</small>` : ""}</td>
+      <td class="hide-sm kt"><span class="kd"><i style="background:${k[1]}"></i>${esc(k[0])}</span>${r.comment ? `<small class="cm">${esc(r.comment)}</small>` : ""}</td><td class="tm">${esc(accTime(r.from))}</td><td class="tm">${esc(accTime(r.to))}</td></tr>`; }).join("")}
   </table>`;
 }
 
@@ -1017,16 +1020,16 @@ async function exportAcc() {
   const mark = await loadImg(WATERMARK);
   const S = 2, W = 1440, M = 24, headRow = 44, lineH = 24, padY = 12;
   const F = (w, s) => `${w} ${s}px "Fira Sans", sans-serif`;
-  const cols = { city: 210, street: 250, kind: 240, from: 115, to: 150 };
+  const cols = { city: 210, street: 250, kind: 300, from: 115, to: 150 };
   const housesW = W - 2 * M - cols.city - cols.street - cols.kind - cols.from - cols.to;
   const mx = document.createElement("canvas").getContext("2d");
   const laid = rows.map(r => {
     mx.font = F(400, 17); const ct = wrapText(mx, r.city, cols.city - 28);
     mx.font = F(600, 17); const st = wrapText(mx, r.street, cols.street - 24);
     mx.font = F(400, 17); const hs = wrapText(mx, r.houses.join(", ") || "—", housesW - 24, ", ");
-    mx.font = F(400, 15); const cm = r.comment ? wrapText(mx, r.comment, housesW - 24) : [];
+    mx.font = F(400, 15); const cm = r.comment ? wrapText(mx, r.comment, cols.kind - 46) : [];
     mx.font = F(400, 16); const kd = wrapText(mx, KINDS[r.kind][0], cols.kind - 46);
-    return { r, ct, st, hs, cm, kd, h: Math.max(ct.length, st.length, hs.length + cm.length, kd.length) * lineH + padY * 2 };
+    return { r, ct, st, hs, cm, kd, h: Math.max(ct.length, st.length, hs.length, kd.length + cm.length) * lineH + padY * 2 };
   });
   const total = laid.reduce((a, b) => a + b.h, 0), maxRow = Math.max(...laid.map(l => l.h));
   let n = Math.min(3, Math.max(1, Math.ceil(total / ACC_PAGE_H)));
@@ -1059,10 +1062,10 @@ async function exportAcc() {
       x.font = F(400, 17); l.ct.forEach((t, i) => x.fillText(t, cx.city + 16, ly(i)));
       x.font = F(600, 17); l.st.forEach((t, i) => x.fillText(t, cx.street + 12, ly(i)));
       x.font = F(400, 17); l.hs.forEach((t, i) => x.fillText(t, cx.houses + 12, ly(i)));
-      x.fillStyle = C.muted; x.font = F(400, 15); l.cm.forEach((t, i) => x.fillText(t, cx.houses + 12, ly(l.hs.length + i)));
-      x.fillStyle = C.ink;
       x.fillStyle = k[1]; x.fillRect(cx.kind + 12, ly(0) - 6, 12, 12);
       x.fillStyle = C.ink; x.font = F(400, 16); l.kd.forEach((t, i) => x.fillText(t, cx.kind + 34, ly(i)));
+      x.fillStyle = C.muted; x.font = F(400, 15); l.cm.forEach((t, i) => x.fillText(t, cx.kind + 34, ly(l.kd.length + i)));
+      x.fillStyle = C.ink;
       x.font = F(500, 17); x.fillText(accTime(l.r.from), cx.from + 12, ly(0)); x.fillText(accTime(l.r.to), cx.to + 12, ly(0));
       y += l.h;
       x.fillStyle = C.rule; x.fillRect(M, y - 1, W - 2 * M, 1);

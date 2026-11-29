@@ -218,7 +218,7 @@ def wrap(c, text, f, max_w, sep=None):
 
 def render_accidents(rows, today):
     W, M, head_row, line_h, pad = 1440, 24, 44, 24, 12
-    cols = {"city": 210, "street": 250, "kind": 240, "from": 115, "to": 150}
+    cols = {"city": 210, "street": 250, "kind": 300, "from": 115, "to": 150}
     houses_w = W - 2 * M - sum(cols.values())
     f_city, f_street, f_houses, f_kind, f_time, f_head = REG(17), SEMI(17), REG(17), REG(16), MED(17), MED(15)
     f_comment = REG(15)
@@ -228,9 +228,9 @@ def render_accidents(rows, today):
         ct = wrap(probe, r["city"] or "—", f_city, cols["city"] - 28)
         st = wrap(probe, r["street"] or "—", f_street, cols["street"] - 24)
         hs = wrap(probe, ", ".join(r["houses"]) or "—", f_houses, houses_w - 24, ", ")
-        cm = wrap(probe, r["comment"], f_comment, houses_w - 24) if r.get("comment") else []
+        cm = wrap(probe, r["comment"], f_comment, cols["kind"] - 46) if r.get("comment") else []
         kd = wrap(probe, ACC_KINDS.get(r["kind"], ACC_KINDS["other"])[0], f_kind, cols["kind"] - 46)
-        laid.append((r, ct, st, hs, cm, kd, max(len(ct), len(st), len(hs) + len(cm), len(kd)) * line_h + pad * 2))
+        laid.append((r, ct, st, hs, cm, kd, max(len(ct), len(st), len(hs), len(kd) + len(cm)) * line_h + pad * 2))
     total = sum(l[-1] for l in laid)
     max_row = max(l[-1] for l in laid)
     n = min(3, max(1, -(-total // ACC_PAGE_H)))
@@ -280,11 +280,11 @@ def render_accidents(rows, today):
                 c.text(cx["street"] + 12, ly(i), t, f_street, INK, "lm")
             for i, t in enumerate(hs):
                 c.text(cx["houses"] + 12, ly(i), t, f_houses, INK, "lm")
-            for i, t in enumerate(cm):
-                c.text(cx["houses"] + 12, ly(len(hs) + i), t, f_comment, MUTED, "lm")
             c.rect(cx["kind"] + 12, ly(0) - 6, 12, 12, colr)
             for i, t in enumerate(kd):
                 c.text(cx["kind"] + 34, ly(i), t, f_kind, INK, "lm")
+            for i, t in enumerate(cm):
+                c.text(cx["kind"] + 34, ly(len(kd) + i), t, f_comment, MUTED, "lm")
             c.text(cx["from"] + 12, ly(0), acc_time(r["from"], today), f_time, INK, "lm")
             c.text(cx["to"] + 12, ly(0), acc_time(r["to"], today), f_time, INK, "lm")
             y += h
