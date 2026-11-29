@@ -252,8 +252,6 @@ def format_post(s, f=TelegramFmt, changes=None, channel=False):
         if left:
             for start, end in left:
                 block.append(f"{start} — {end} ({duration(start, end)})")
-        elif intervals:
-            block.append("☑️ Усі відключення закінчились")
         else:
             block.append("✅ Відключень немає")
         blocks.append("\n".join(f.code(line) for line in block))
