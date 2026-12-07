@@ -114,7 +114,25 @@ async function dispatch(env) {
   if (r.status !== 204) throw new Error(`GitHub → HTTP ${r.status} ${await r.text()}`);
 }
 
+const STUCK_MS = 4 * 60 * 1000;
+
+async function rescueStuck(env) {
+  const since = await env.STATE.get("triggered");
+  if (!since || await env.STATE.get("rescued") === since) return;
+  if (Date.now() - Date.parse(since) < STUCK_MS) return;
+  const r = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${WORKFLOW}/runs?per_page=5&created=>=${since.slice(0, 19)}Z`, { headers: GH_HEADERS(env) });
+  if (!r.ok) return;
+  const runs = (await r.json()).workflow_runs || [];
+  const started = runs.some(x => x.status !== "queued" && x.status !== "waiting" && x.status !== "pending");
+  await env.STATE.put("rescued", since);
+  if (!started) {
+    console.log("Запуск бота завис у черзі, запускаю ще раз");
+    await dispatch(env);
+  }
+}
+
 async function check(env) {
+  await rescueStuck(env).catch(e => console.log("rescue:", e.message));
   const snap = await snapshot();
   const hash = await sha(snap.text);
   const last = await env.STATE.get("hash");
