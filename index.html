@@ -443,6 +443,22 @@ footer a { color: var(--link); }
   main { padding: 4px 12px 24px; }
   .bar h2 { font-size: 20px; }
 }
+
+/* Вкладка «Бот» */
+.bot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.bot-box { border: 1px solid var(--btn-edge); background: linear-gradient(180deg, var(--paper), var(--page2)); padding: 12px 14px 14px; }
+.bot-box h3 { margin: 0 0 10px; font: 700 16px/1.2 "Carlito", sans-serif; color: var(--h-ink); }
+.bot-seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.bot-seg .chip { border: 1px solid var(--btn-edge); background: linear-gradient(180deg, var(--btn1), var(--btn2)); color: var(--ink); font-size: 14px; }
+.bot-seg .chip[aria-pressed="true"] { background: linear-gradient(180deg, var(--tabA1), var(--tabA2)); color: #fff; border-color: var(--tabA2); }
+.bot-seg .chip[aria-pressed="true"]::before { content: "✓ "; }
+:root[data-theme="dark"] .bot-seg .chip[aria-pressed="true"] { background: linear-gradient(180deg, #7fa86a, #4f7a3d); border-color: #a9d48c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bot-seg .chip[aria-pressed="true"] { background: linear-gradient(180deg, #7fa86a, #4f7a3d); border-color: #a9d48c; } }
+.bot-seg .chip.off[aria-pressed="true"], :root[data-theme="dark"] .bot-seg .chip.off[aria-pressed="true"] { background: linear-gradient(180deg, #b0413a, #7d2620); border-color: #6a1f1a; color: #fff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bot-seg .chip.off[aria-pressed="true"] { background: linear-gradient(180deg, #b0413a, #7d2620); border-color: #e08a83; } }
+.bot-seg .chip:disabled { opacity: .6; cursor: wait; }
+.bot-msg { padding: 10px 14px; border: 1px solid var(--btn-edge); background: var(--page2); }
+.bot-last { color: var(--muted); font-size: 14px; margin: 14px 0 0; }
 </style>
 </head>
 <body>
@@ -462,6 +478,7 @@ footer a { color: var(--link); }
   <a href="#kalendar" data-tab="kalendar">Календар</a>
   <a href="#pidsumok" data-tab="pidsumok">Підсумок</a>
   <a href="#avariini" data-tab="avariini">Аварійні</a>
+  <a href="#bot" data-tab="bot">Бот</a>
 </nav>
 
 <main>
@@ -491,6 +508,17 @@ footer a { color: var(--link); }
     </div>
     <div id="accBody"></div>
     <div class="shots" id="accShots"></div>
+  </section>
+
+  <section id="botSec" data-tab="bot" hidden>
+    <div class="bar">
+      <h2>Налаштування бота</h2>
+      <span class="note" id="botMe"></span>
+    </div>
+    <p class="bot-msg" id="botMsg">Завантаження…</p>
+    <div class="bot-grid" id="botGrid" hidden></div>
+    <p class="bot-last" id="botLast"></p>
+    <p class="hint-line">Зміни діють з наступного запуску бота (до хвилини для графіка, до 30 хвилин для аварійних). Ті самі налаштування є в Telegram-боті: /gpv і /discord.</p>
   </section>
 
   <section data-tab="kalendar" hidden>
@@ -1257,14 +1285,70 @@ async function exportAcc() {
   else box.querySelector("a[download]").click();
   btn.disabled = false;
 }
-const TABS = ["grafik", "kalendar", "pidsumok", "avariini"];
+const TABS = ["grafik", "kalendar", "pidsumok", "avariini", "bot"];
 function showTab() {
   const id = location.hash.slice(1);
   const tab = TABS.includes(id) ? id : "grafik";
   document.querySelectorAll("main section[data-tab]").forEach(sec => sec.hidden = sec.dataset.tab !== tab);
   document.querySelectorAll("#tabs a").forEach(a => a.dataset.tab === tab ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   closePicker();
+  if (tab === "bot") loadBot();
   window.scrollTo(0, 0);
+}
+
+const BOT_OPTS = {
+  gpv: { title: "Графік ГПВ: куди надсилати", opts: { both: "Канал + бот", channel: "Лише канал", bot: "Лише бот", off: "Вимкнено" } },
+  discord: { title: "Discord", opts: { ping: "З пінгом", noping: "Без пінгу", off: "Вимкнено" } },
+  sos: { title: "Аварійні в @lvivsosoutage", opts: { on: "Публікувати", off: "Вимкнено" } },
+};
+const BOT_NAMES = { gpv: "Графік ГПВ", discord: "Discord", sos: "Аварійні" };
+let botBusy = false;
+function botRender(d) {
+  const grid = document.getElementById("botGrid"), msg = document.getElementById("botMsg");
+  document.getElementById("botMe").textContent = d.me ? "Ви увійшли як " + d.me : "";
+  if (d.error) { msg.textContent = "⚠ " + d.error; msg.hidden = false; grid.hidden = true; return; }
+  msg.hidden = true; grid.hidden = false; grid.textContent = "";
+  for (const [key, cfg] of Object.entries(BOT_OPTS)) {
+    const box = document.createElement("div"); box.className = "bot-box";
+    const h = document.createElement("h3"); h.textContent = cfg.title; box.append(h);
+    const seg = document.createElement("div"); seg.className = "bot-seg"; seg.setAttribute("role", "group"); seg.setAttribute("aria-label", cfg.title);
+    for (const [val, label] of Object.entries(cfg.opts)) {
+      const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = label;
+      const on = d.state[key] === val; b.setAttribute("aria-pressed", on);
+      if (val === "off") b.classList.add("off");
+      b.onclick = () => botSet(key, val, d.state[key]);
+      seg.append(b);
+    }
+    box.append(seg); grid.append(box);
+  }
+  const l = d.last;
+  document.getElementById("botLast").textContent = l && l.key
+    ? `Остання зміна: ${hm(l.at)} · ${BOT_NAMES[l.key] || l.key}: ${(BOT_OPTS[l.key]?.opts[l.from]) || l.from} → ${(BOT_OPTS[l.key]?.opts[l.to]) || l.to} · ${l.who}`
+    : "";
+}
+async function botCall(opts) {
+  try {
+    const r = await fetch("/api/settings", { cache: "no-store", credentials: "same-origin", ...opts });
+    const ct = r.headers.get("content-type") || "";
+    if (!ct.includes("application/json")) return { error: "Налаштування доступні лише в приватній адмінці (loepanel)" };
+    return await r.json();
+  } catch { return { error: "Немає зв'язку з сервером" }; }
+}
+async function loadBot() {
+  if (botBusy) return;
+  document.getElementById("botMsg").textContent = "Завантаження…";
+  botRender(await botCall({}));
+}
+async function botSet(key, val, cur) {
+  if (val === cur || botBusy) return;
+  const cfg = BOT_OPTS[key];
+  if (!confirm(`${cfg.title}\n\n${cfg.opts[cur] || cur} → ${cfg.opts[val]}\n\nЗмінити?`)) return;
+  botBusy = true;
+  document.querySelectorAll("#botGrid button").forEach(b => b.disabled = true);
+  const d = await botCall({ method: "POST", headers: { "content-type": "application/json", "x-loe-panel": "1" }, body: JSON.stringify({ key, value: val }) });
+  botBusy = false;
+  if (d.error) alert("Не вдалося змінити: " + d.error);
+  botRender(d.error ? await botCall({}) : d);
 }
 const STATUS = { gpv: null, acc: null };
 const TARGETS = { both: "канал + бот", channel: "канал", bot: "лише бот", off: "вимкнено" };

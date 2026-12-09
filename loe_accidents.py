@@ -143,6 +143,7 @@ def load_old():
 
 NOTIFY_KINDS = {"emergency", "possible", "gav", "sgav"}
 CHANNEL = os.environ.get("SOSCHANNEL_ID", "").strip()
+ACC_MODE = (os.environ.get("ACC_MODE", "") or "on").strip().lower()
 CHANNEL_CITIES = {c.strip() for c in os.environ.get("ACC_CHANNEL_CITIES", "").split(",") if c.strip()}
 POSTED_FILE = "acc_posted.txt"
 
@@ -182,6 +183,9 @@ def post_channel(rows, now):
     import loe_bot as bot
     from loe_image import render_accidents
     if not CHANNEL or not bot.BOT_TOKEN:
+        return
+    if ACC_MODE == "off":
+        print("Канал: публікацію аварійних вимкнено (ACC_MODE=off)")
         return
     rows = [r for r in rows if r["kind"] in NOTIFY_KINDS and (not CHANNEL_CITIES or r["city"] in CHANNEL_CITIES)]
     digest = hashlib.sha256(json.dumps(rows, sort_keys=True).encode()).hexdigest() if rows else "empty"

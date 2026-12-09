@@ -32,6 +32,7 @@ jobs:
           TG_EMOJI_ID: ${{ secrets.TG_EMOJI_ID }}
           TG_EMOJI_SOS_ID: ${{ secrets.TG_EMOJI_SOS_ID }}
           ACC_CHANNEL_CITIES: ${{ vars.ACC_CHANNEL_CITIES }}
+          ACC_MODE: ${{ vars.ACC_MODE }}
         run: python loe_accidents.py
 
       - name: Save state
