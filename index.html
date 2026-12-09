@@ -464,6 +464,43 @@ footer a { color: var(--link); }
 .logout:hover { background: linear-gradient(180deg, rgba(255,255,255,.38), rgba(255,255,255,.12)); }
 .logout[hidden] { display: none; }
 @media (max-width: 640px) { .logout { margin-left: auto; } .logout:not([hidden]) + .theme { margin-left: 0; } }
+
+/* ===== Шапка: відблиск, опори ЛЕП, табло ===== */
+.top { overflow: hidden; isolation: isolate; }
+.top::before {
+  content: ""; position: absolute; inset: 0 0 50% 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,.20), rgba(255,255,255,.05));
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+.top::after {
+  content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: 640px; z-index: -2; pointer-events: none; opacity: .16;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='100' viewBox='0 0 640 100' fill='none' stroke='%23fff' stroke-width='2' stroke-linejoin='round'%3E%3Cg id='p'%3E%3Cpath d='M60 100 L76 18 L92 100 M68 60 H84 M64 80 H88 M72 40 H80 M76 18 V8 M50 22 H102 M56 34 H96 M70 60 L86 80 M82 60 L66 80'/%3E%3C/g%3E%3Cuse href='%23p' x='220'/%3E%3Cuse href='%23p' x='440'/%3E%3Cpath stroke-width='1.2' d='M0 30 Q75 46 152 22 Q262 40 372 22 Q482 40 592 22 L640 30 M0 42 Q85 58 150 34 Q260 52 370 34 Q480 52 590 34 L640 42 M0 18 Q80 30 154 10 Q262 26 374 10 Q484 26 594 10 L640 16'/%3E%3C/svg%3E") right center / auto 100% no-repeat;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%);
+          mask-image: linear-gradient(90deg, transparent, #000 45%);
+}
+.lcd {
+  margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 5px;
+  padding: 7px 12px 6px; border-radius: 5px; text-decoration: none;
+  background: linear-gradient(180deg, #0f1a0c, #1b2a16);
+  border: 1px solid #10190c; box-shadow: inset 0 2px 4px rgba(0,0,0,.6), 0 1px 0 rgba(255,255,255,.18);
+}
+.lcd:hover { border-color: #8cc06f; }
+.lcd .meta { margin: 0; color: #b9d6a4; font-size: 12px; text-shadow: none; }
+.leds { display: flex; gap: 12px; }
+.leds[hidden] { display: none; }
+.led-it { display: inline-flex; align-items: center; gap: 5px; font: 12px/1 "Fira Sans", sans-serif; color: #d8ead0; white-space: nowrap; }
+.led-it b { font-weight: 600; color: #fff; }
+.led { width: 9px; height: 9px; border-radius: 50%; flex: none; box-shadow: inset 0 -1px 1px rgba(0,0,0,.4), inset 0 1px 1px rgba(255,255,255,.6); }
+.led.on { background: radial-gradient(circle at 35% 30%, #d9ffc4, #5fd23a 55%, #2f8a17); box-shadow: 0 0 6px #5fd23a, inset 0 1px 1px rgba(255,255,255,.6); }
+.led.part { background: radial-gradient(circle at 35% 30%, #fff1c4, #f4b13a 55%, #b0700f); box-shadow: 0 0 6px #f4b13a, inset 0 1px 1px rgba(255,255,255,.6); }
+.led.off { background: radial-gradient(circle at 35% 30%, #ffc9c4, #e0483a 55%, #8f1f15); box-shadow: 0 0 6px #e0483a, inset 0 1px 1px rgba(255,255,255,.6); }
+@media (max-width: 900px) { .top::after { width: 420px; } }
+@media (max-width: 640px) {
+  .lcd { order: 5; width: 100%; margin-left: 0; align-items: flex-start; }
+  .lcd .meta { display: block; }
+  .leds { flex-wrap: wrap; gap: 6px 12px; }
+  .top::after { opacity: .1; }
+}
 </style>
 </head>
 <body>
@@ -474,7 +511,10 @@ footer a { color: var(--link); }
     <b>Графік відключень</b>
     <small>Панель каналу @lvivpoweroutage</small>
   </div>
-  <div class="meta" id="meta"></div>
+  <a class="lcd" id="lcd" href="#bot" title="Налаштування бота">
+    <span class="leds" id="leds"></span>
+    <span class="meta" id="meta"></span>
+  </a>
   <a class="logout" id="logout" href="/cdn-cgi/access/logout" hidden>Вийти</a>
   <button class="theme" id="themeBtn" type="button"></button>
 </header>
@@ -1315,6 +1355,7 @@ function botRender(d) {
   if (d.me) document.getElementById("logout").hidden = false;
   if (d.error) { msg.textContent = "⚠ " + d.error; msg.hidden = false; grid.hidden = true; return; }
   msg.hidden = true; grid.hidden = false; grid.textContent = "";
+  ledLive = true; renderLeds(d.state);
   for (const [key, cfg] of Object.entries(BOT_OPTS)) {
     const box = document.createElement("div"); box.className = "bot-box";
     const h = document.createElement("h3"); h.textContent = cfg.title; box.append(h);
@@ -1359,6 +1400,30 @@ async function botSet(key, val, cur) {
 }
 // Кнопка «Вийти» лише там, де є Cloudflare Access (не на GitHub Pages)
 if (!/github\.io$|^localhost$|^127\./.test(location.hostname)) document.getElementById("logout").hidden = false;
+
+// Табло в шапці: лампочки стану бота
+const LED = {
+  gpv: { name: "ГПВ", map: { both: ["on", "канал+бот"], channel: ["part", "канал"], bot: ["part", "бот"], off: ["off", "вимк."] } },
+  discord: { name: "Discord", map: { ping: ["on", "пінг"], noping: ["part", "без пінгу"], off: ["off", "вимк."] } },
+  sos: { name: "SOS", map: { on: ["on", "увімк."], off: ["off", "вимк."] } },
+};
+function renderLeds(state) {
+  const box = document.getElementById("leds"); box.textContent = "";
+  for (const [k, cfg] of Object.entries(LED)) {
+    if (!state || !state[k]) continue;
+    const [cls, txt] = cfg.map[state[k]] || ["part", state[k]];
+    const it = document.createElement("span"); it.className = "led-it";
+    const dot = document.createElement("i"); dot.className = "led " + cls;
+    const b = document.createElement("b"); b.textContent = cfg.name;
+    it.append(dot, b, document.createTextNode(" " + txt));
+    box.append(it);
+  }
+  box.hidden = !box.childElementCount;
+}
+let ledLive = false;
+botCall({}).then(d => {
+  if (d && d.state) { ledLive = true; renderLeds(d.state); if (d.me) document.getElementById("logout").hidden = false; }
+});
 const STATUS = { gpv: null, acc: null };
 const TARGETS = { both: "канал + бот", channel: "канал", bot: "лише бот", off: "вимкнено" };
 const DMODES = { ping: "з пінгом", noping: "без пінгу", off: "вимкнено" };
@@ -1385,7 +1450,7 @@ function syncTicker() {
 }
 new MutationObserver(syncTicker).observe(document.getElementById("meta"), { childList: true, subtree: true, characterData: true });
 for (const [k, f] of [["gpv", "status.json"], ["acc", "acc_status.json"]])
-  fetch(f + "?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(j => { STATUS[k] = j; syncTicker(); }).catch(() => {});
+  fetch(f + "?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(j => { STATUS[k] = j; syncTicker(); if (k === "gpv" && j && !ledLive) renderLeds({ gpv: j.target, discord: j.discord_mode }); }).catch(() => {});
 syncTicker();
 const THEMES = [
   ["auto", '<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>', "Тема: як у системі"],
