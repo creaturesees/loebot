@@ -13,7 +13,8 @@ from PIL import Image
 BASE = "https://api.loe.lviv.ua"
 TG_CHANNEL = os.environ.get("LOE_TG_CHANNEL", "lvivoblenergo")
 TG_POSTS = 5
-VERSION = 4
+VERSION = 5
+VARIANTS = [(2160, 150), (1620, 150), (2160, 130), (2700, 150), (1080, 150), (1620, 130)]
 STATE = "last_images.json"
 GROUPS = [f"{a}.{b}" for a in range(1, 7) for b in (1, 2)]
 RE_LABEL = re.compile(r"^\s*([1-6])[.,]?\s?([12])\s*$")
@@ -107,8 +108,6 @@ def read_variant(gray, width, threshold):
         if sorted(groups) != sorted(GROUPS):
             raise ValueError(f"розпізнано груп {len(groups)} з 12")
     except ValueError:
-        print(f"OCR [{width}/{threshold}] зліва:", " | ".join(x for x in left.splitlines() if x.strip())[:600])
-        print(f"OCR [{width}/{threshold}] справа:", " | ".join(x for x in right.splitlines() if x.strip())[:600])
         raise
     d = RE_DATE.search(head)
     u = RE_UPD.search(foot.replace("\n", " "))
@@ -126,11 +125,19 @@ def read_image(data):
     gray = Image.open(io.BytesIO(data)).convert("L")
     if gray.width > gray.height:
         raise ValueError("горизонтальна картинка, очікую мобільну")
-    a = read_variant(gray, 2160, 150)
-    b = read_variant(gray, 1620, 170)
-    if a != b:
-        raise ValueError("два прочитання не збіглися")
-    return a
+    ok, errors = [], []
+    for width, threshold in VARIANTS:
+        try:
+            ok.append(read_variant(gray, width, threshold))
+        except ValueError as e:
+            errors.append(f"{width}/{threshold}: {e}")
+        if len(ok) >= 2:
+            break
+    if len(ok) < 2:
+        raise ValueError("мало вдалих прочитань: " + "; ".join(errors)[:300])
+    if ok[0] != ok[1]:
+        raise ValueError("прочитання не збіглися")
+    return ok[0]
 
 
 def image_urls(items):
