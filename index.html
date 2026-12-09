@@ -230,7 +230,7 @@ table.acc .kd { display: inline-flex; align-items: center; gap: 8px; white-space
 table.acc .kd i { width: 12px; height: 12px; display: inline-block; }
 .acc-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 18px; }
 .acc-tools .sep { flex: 1; }
-.sel { font: inherit; font-size: 16px; color: var(--ink); background: none; border: 0; border-bottom: 1px solid var(--rule); padding: 6px 2px; max-width: 260px; }
+select.sel { font: inherit; font-size: 16px; color: var(--ink); background: none; border: 0; border-bottom: 1px solid var(--rule); padding: 6px 2px; max-width: 260px; }
 .shots { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 20px; }
 .shots figure { margin: 0; width: 260px; }
 .shots img { width: 100%; display: block; border: 1px solid var(--rule); }
@@ -286,7 +286,7 @@ footer a { color: var(--green-dark); font-weight: 600; text-decoration: none; }
   table.acc td.sn { box-shadow: inset 4px 0 0 var(--k); padding-left: 10px; }
   table.acc .cm-sm { display: block; }
   table.acc .cty { display: block; font-weight: 400; color: var(--muted); font-size: 14px; }
-  .sel { max-width: 100%; }
+  select.sel { max-width: 100%; }
   table.acc td.tm { white-space: normal; }
   .shots figure { width: calc(50% - 8px); }
   .picker { left: 0; right: auto; width: min(320px, calc(100vw - 32px)); }
@@ -409,7 +409,7 @@ section { padding-top: 22px; }
 .kpis small { font-size: 12px; }
 .kpis b { font-family: "Carlito", sans-serif; }
 .grid .h, .grid .s, table.sum th, table.acc th { font-family: "Fira Sans", sans-serif; }
-.period input, .sel { font-family: "Fira Sans", sans-serif; font-size: 14px; }
+.period input, select.sel { font-family: "Fira Sans", sans-serif; font-size: 14px; }
 .picker { border-radius: 4px; box-shadow: 4px 4px 0 rgba(0,0,0,.15); }
 
 footer {
@@ -620,6 +620,54 @@ footer a { color: var(--link); }
 :root:not([data-theme="light"]) .btn.primary { color: #2b1400; border-color: #7a3f05; text-shadow: 0 1px 0 rgba(255,255,255,.3); background: linear-gradient(180deg, #ffc277 0%, #f4a043 49%, #e5821a 51%, #f19a35 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 0 8px rgba(244,160,67,.25); }
 :root:not([data-theme="light"]) .btn.primary:hover { background: linear-gradient(180deg, #ffd093 0%, #f7ab55 49%, #ee9128 51%, #f5a644 100%); border-color: #7a3f05; }
 :root:not([data-theme="light"]) .bot-msg { background: #161c14; border-color: #0d100c; }
+}
+
+/* ===== Полірування вкладок (лише сторінка; PNG-експорт малюється окремо на canvas) ===== */
+/* Календар */
+.cal { gap: 5px; }
+.day { position: relative; border-radius: 4px; isolation: isolate;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.45), inset 0 -1px 0 rgba(0,0,0,.12), 0 1px 1px rgba(0,0,0,.12);
+  transition: transform .12s ease, box-shadow .12s ease; }
+.day:not(.nodata):not(.empty)::before { content: ""; position: absolute; inset: 0 0 52% 0; z-index: -1; border-radius: 4px 4px 0 0;
+  background: linear-gradient(180deg, rgba(255,255,255,.34), rgba(255,255,255,.08)); pointer-events: none; }
+.day:not(.empty):hover { transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255,255,255,.5), inset 0 -1px 0 rgba(0,0,0,.12), 0 4px 10px rgba(0,0,0,.18); }
+.day.empty { box-shadow: none; }
+.day.sel { outline: 2px solid var(--orange); outline-offset: 1px; box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 0 0 4px rgba(244,160,67,.22), 0 3px 10px rgba(0,0,0,.2); }
+.day .badge { border-radius: 3px; background: rgba(255,255,255,.62); border: 1px solid rgba(0,0,0,.08); box-shadow: inset 0 1px 0 rgba(255,255,255,.6); }
+.day b { font-family: "Carlito", sans-serif; font-weight: 700; font-size: 20px; line-height: 1; }
+.legend .scale i, .legend i { border-radius: 3px; box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 0 0 1px rgba(0,0,0,.1); }
+
+/* Графік на день */
+.grid .c { border-radius: 2px; }
+.grid .c.off, .grid .c.extra, .grid .c.cancelled { box-shadow: inset 0 1px 0 rgba(255,255,255,.3), inset 0 -1px 0 rgba(0,0,0,.18); }
+.grid .h { font-family: "Carlito", sans-serif; font-weight: 700; }
+.versions { padding: 8px 10px; border: 1px solid var(--btn-edge); background: linear-gradient(180deg, var(--paper), var(--page2)); }
+.ver { border-radius: 3px; }
+.ver[aria-pressed="true"] { background: linear-gradient(180deg, var(--tabA1), var(--tabA2)); color: #fff; border-color: var(--tabA2); box-shadow: inset 0 1px 0 rgba(255,255,255,.3); }
+
+/* Таблиці: підсумок і аварійні */
+table.sum th, table.acc th { background: linear-gradient(180deg, var(--paper), var(--page2)); border-bottom: 2px solid var(--tabA2); color: var(--ink); font-weight: 600; }
+table.sum tbody tr:nth-child(even) td, table.acc tbody tr:nth-child(even) td { background: rgba(93,137,74,.045); }
+table.sum tbody tr:hover td, table.acc tbody tr:hover td { background: rgba(244,160,67,.10); }
+table.sum tr.mine td { background: linear-gradient(180deg, rgba(244,160,67,.16), rgba(244,160,67,.08)); }
+
+/* Вкладка «Бот» */
+.bot-box { border-radius: 4px; }
+.bot-seg .chip { border-radius: 3px; }
+/* темна */
+:root[data-theme="dark"] .day:not(.nodata):not(.empty)::before { background: linear-gradient(180deg, rgba(255,255,255,.26), rgba(255,255,255,.05)); }
+:root[data-theme="dark"] .day.nodata { background: linear-gradient(180deg, #232b21, #1b2219) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.06), inset 0 0 0 1px rgba(0,0,0,.35); }
+:root[data-theme="dark"] .day .badge { background: rgba(20,26,18,.55); color: #f1f6ec; border-color: rgba(0,0,0,.25); box-shadow: inset 0 1px 0 rgba(255,255,255,.12); }
+:root[data-theme="dark"] .versions { border-color: #0d100c; background: linear-gradient(180deg, #232a20, #181e16); box-shadow: inset 0 1px 0 rgba(255,255,255,.07); }
+:root[data-theme="dark"] table.sum th, :root[data-theme="dark"] table.acc th { background: linear-gradient(180deg, #262e23, #1a2018); border-bottom-color: #4f6b43; color: #dfe8d8; }
+:root[data-theme="dark"] table.sum tbody tr:nth-child(even) td, :root[data-theme="dark"] table.acc tbody tr:nth-child(even) td { background: rgba(255,255,255,.025); }
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) .day:not(.nodata):not(.empty)::before { background: linear-gradient(180deg, rgba(255,255,255,.26), rgba(255,255,255,.05)); }
+:root:not([data-theme="light"]) .day.nodata { background: linear-gradient(180deg, #232b21, #1b2219) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.06), inset 0 0 0 1px rgba(0,0,0,.35); }
+:root:not([data-theme="light"]) .day .badge { background: rgba(20,26,18,.55); color: #f1f6ec; border-color: rgba(0,0,0,.25); box-shadow: inset 0 1px 0 rgba(255,255,255,.12); }
+:root:not([data-theme="light"]) .versions { border-color: #0d100c; background: linear-gradient(180deg, #232a20, #181e16); box-shadow: inset 0 1px 0 rgba(255,255,255,.07); }
+:root:not([data-theme="light"]) table.sum th, :root:not([data-theme="light"]) table.acc th { background: linear-gradient(180deg, #262e23, #1a2018); border-bottom-color: #4f6b43; color: #dfe8d8; }
+:root:not([data-theme="light"]) table.sum tbody tr:nth-child(even) td, :root:not([data-theme="light"]) table.acc tbody tr:nth-child(even) td { background: rgba(255,255,255,.025); }
 }
 </style>
 </head>
