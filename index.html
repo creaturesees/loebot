@@ -459,6 +459,11 @@ footer a { color: var(--link); }
 .bot-seg .chip:disabled { opacity: .6; cursor: wait; }
 .bot-msg { padding: 10px 14px; border: 1px solid var(--btn-edge); background: var(--page2); }
 .bot-last { color: var(--muted); font-size: 14px; margin: 14px 0 0; }
+
+.logout { flex: none; font: 600 12px/1 "Fira Sans", sans-serif; color: #fff; text-decoration: none; padding: 8px 10px; border: 1px solid rgba(0,0,0,.35); border-radius: 4px; background: linear-gradient(180deg, rgba(255,255,255,.28), rgba(255,255,255,.06)); box-shadow: inset 0 1px 0 rgba(255,255,255,.45); text-shadow: 0 1px 0 rgba(0,0,0,.35); }
+.logout:hover { background: linear-gradient(180deg, rgba(255,255,255,.38), rgba(255,255,255,.12)); }
+.logout[hidden] { display: none; }
+@media (max-width: 640px) { .logout { margin-left: auto; } .logout:not([hidden]) + .theme { margin-left: 0; } }
 </style>
 </head>
 <body>
@@ -470,6 +475,7 @@ footer a { color: var(--link); }
     <small>Панель каналу @lvivpoweroutage</small>
   </div>
   <div class="meta" id="meta"></div>
+  <a class="logout" id="logout" href="/cdn-cgi/access/logout" hidden>Вийти</a>
   <button class="theme" id="themeBtn" type="button"></button>
 </header>
 <div class="ticker" title="Статус бота"><div class="ticker-in"><span id="ticker"></span><span id="ticker2"></span></div></div>
@@ -1306,6 +1312,7 @@ let botBusy = false;
 function botRender(d) {
   const grid = document.getElementById("botGrid"), msg = document.getElementById("botMsg");
   document.getElementById("botMe").textContent = d.me ? "Ви увійшли як " + d.me : "";
+  if (d.me) document.getElementById("logout").hidden = false;
   if (d.error) { msg.textContent = "⚠ " + d.error; msg.hidden = false; grid.hidden = true; return; }
   msg.hidden = true; grid.hidden = false; grid.textContent = "";
   for (const [key, cfg] of Object.entries(BOT_OPTS)) {
@@ -1350,6 +1357,8 @@ async function botSet(key, val, cur) {
   if (d.error) alert("Не вдалося змінити: " + d.error);
   botRender(d.error ? await botCall({}) : d);
 }
+// Кнопка «Вийти» лише там, де є Cloudflare Access (не на GitHub Pages)
+if (!/github\.io$|^localhost$|^127\./.test(location.hostname)) document.getElementById("logout").hidden = false;
 const STATUS = { gpv: null, acc: null };
 const TARGETS = { both: "канал + бот", channel: "канал", bot: "лише бот", off: "вимкнено" };
 const DMODES = { ping: "з пінгом", noping: "без пінгу", off: "вимкнено" };
