@@ -111,7 +111,10 @@ def single_items():
     items = []
     for item_id in ITEM_IDS:
         try:
-            items.append(api_get(ITEM_URL.format(item_id), f"item {item_id}"))
+            it = api_get(ITEM_URL.format(item_id), f"item {item_id}")
+            m = RE_UPDATED.search(html.unescape(re.sub(r"<[^>]+>", " ", it.get("rawHtml") or "")))
+            print(f"  {it.get('name')}: текст станом на {m.group(1) if m else '—'}, картинка {it.get('imageUrl') or '—'}")
+            items.append(it)
         except Exception as e:
             print(f"API item {item_id}: {e}")
     return items
