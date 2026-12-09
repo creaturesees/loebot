@@ -2,30 +2,37 @@
  "1ad0414fa380fee36b37c8fc8db0351753558b487d0dea2ef23589fbdb108859": {
   "url": "https://api.loe.lviv.ua/media/6b196278c7de3_GPV-mobile.png",
   "date": "09.12.2026",
-  "updated": "16:15 09.12.2026"
+  "updated": "16:15 09.12.2026",
+  "v": 2
  },
  "5576e20a63a8a291a64fdb55014e43f268314bb4ad27568c1d6d2db6b2c58b28": {
   "url": "https://api.loe.lviv.ua/media/6b19627884969_GPV.png",
-  "error": "горизонтальна картинка, очікую мобільну"
+  "error": "горизонтальна картинка, очікую мобільну",
+  "v": 2
  },
  "25224fd39e6579384e2e91a36253d753e38a84b141c5252b6244ca8fa8ff1d15": {
   "url": "https://cdn4.telesco.pe/file/j8JRf0JueLS-kQZBJdbEKIgG55azew3y27uW64zt7njO00e4sebW3Im1qNfM0a-1RO50fblxCxBuh1Ghdc8vcF3mq4JZu3nOvHHme3JCMkfMa8b-9JbAaGu82lqRDregjQEhH-6xllU8UcbavOKI2LzljcmzU9MHkBU2hj187yP",
-  "error": "6.1: не збігається «немає» і години"
+  "error": "6.1: не збігається «немає» і години",
+  "v": 2
  },
  "34c532567de62625ee66ead8d0ee4f0eccf2c250a40f6b3a04ffdcaa34baed5a": {
   "url": "https://cdn4.telesco.pe/file/P91PhhuuyGXLQOEv3-h_Du2LtHW9ul9TE954nV20ey5ztNrVgEZCOYZQzHzW1q3z4zlSf4qd2BVSOLHc5e7eT47dpMRQGIJukIr7HwqfiEe012lQJPvq6S-yvav6OKU9T0rFXA4Vm2RnzkIjSETxQK5U-xcWLzKmSBYgOFqXHkB",
-  "error": "6.1: не збігається «немає» і години"
+  "error": "6.1: не збігається «немає» і години",
+  "v": 2
  },
  "57e9a90ad87620d32154fa2af6e621b659cb229cca5d10422c1517f4da204ac2": {
   "url": "https://cdn4.telesco.pe/file/YWcc6lY-G8z8gr9iZPP7F43wzavI67P1oN9EAHS-yxMLL0qaMttuXTFEhxaiXHwdD6Zp2zeHASd9LOe_6wUEMzZis7MIjX0TVHTfjyb50ytfDzQxFGitos67_DX_x2eDM8jgQgYUSiQxDZO0S1qWd-B89-HI-eTz15j_sqMciBr",
-  "error": "розпізнано груп 0 з 12"
+  "error": "розпізнано груп 0 з 12",
+  "v": 2
  },
  "003c6ac00ca20cf13457bcf0850e47cd55a701c6e1112482d1b8ca6c47b26bad": {
   "url": "https://cdn4.telesco.pe/file/twYDe06AOFoMtxRfmb7nlJ31hlMEpVz5ZMHHN4Xu129i8eULiLbxCxJqI4jWxSNDs3tPd7EUJv2Uj13Uw9jOI0eZg1YQqlDtvRvYmxQJSevPMtPlGnqzl23Ka5zy6RtutUPz6YK4RplgLGBIdodbUlQkEcZyaCpId028B2oaVUZ",
-  "error": "6.1: не збігається «немає» і години"
+  "error": "6.1: не збігається «немає» і години",
+  "v": 2
  },
  "81e820caf4eb6c9ea1079453cb1d831298ced601328011ec9f2665f3e2f6b4a7": {
   "url": "https://cdn4.telesco.pe/file/hP6n3oY8L-S3I0bz2QoWXxHlFtL5Xs9vN-KAexSaK3j_duC-M5Au6OHycUNyrOs334dCYCvu35iTI3h9mU4Kk_pVnLihSiw3G5deYNd1gKgrv1v3p1QLDi6dTEf0VD4eBzXXF5rSvAmZJwsP1UM7bQKgvOicCcJV8xB-CZZvHW-",
-  "error": "6.1: не збігається «немає» і години"
+  "error": "6.1: не збігається «немає» і години",
+  "v": 2
  }
 }
