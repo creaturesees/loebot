@@ -348,7 +348,8 @@ body {
 .theme { width: 30px; height: 30px; border: 1px solid rgba(0,0,0,.35); border-radius: 4px; background: linear-gradient(180deg, rgba(255,255,255,.35), rgba(255,255,255,.08)); box-shadow: inset 0 1px 0 rgba(255,255,255,.5); }
 .theme svg { width: 16px; height: 16px; }
 .ticker { overflow: hidden; white-space: nowrap; background: #1d2a18; border-bottom: 1px solid #000; color: #ffd27a; font: bold 12px/22px "Fira Sans", sans-serif; }
-.ticker-in { display: inline-block; animation: ticker 40s linear infinite; padding-left: 100%; }
+.ticker-in { display: inline-block; animation: ticker 60s linear infinite; padding-left: 100%; }
+.ticker:hover .ticker-in { animation-play-state: paused; }
 .ticker-in span { padding-right: 40px; }
 @keyframes ticker { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .ticker-in { animation: none; padding-left: 12px; } .ticker-in span + span { display: none; } }
@@ -450,12 +451,12 @@ footer a { color: var(--link); }
   <a class="brand" href="#grafik" aria-label="Графік"><img src="assets/logo-mark.png" alt=""></a>
   <div class="brand-text">
     <b>Графік відключень</b>
-    <small>Львів та область · погодинні й аварійні відключення</small>
+    <small>Панель каналу @lvivpoweroutage</small>
   </div>
   <div class="meta" id="meta"></div>
   <button class="theme" id="themeBtn" type="button"></button>
 </header>
-<div class="ticker" aria-hidden="true"><div class="ticker-in"><span id="ticker"></span><span id="ticker2"></span></div></div>
+<div class="ticker" title="Статус бота"><div class="ticker-in"><span id="ticker"></span><span id="ticker2"></span></div></div>
 <nav class="tabs" id="tabs" aria-label="Розділи">
   <a href="#grafik" data-tab="grafik">Графік</a>
   <a href="#kalendar" data-tab="kalendar">Календар</a>
@@ -535,11 +536,10 @@ footer a { color: var(--link); }
 <footer>
   <div class="badges">
     <a class="b88" href="https://t.me/lvivpoweroutage"><b>TG</b><span>lvivpoweroutage</span></a>
-    <a class="b88" href="https://t.me/lvivsosoutage"><b>SOS</b><span>аварійні</span></a>
-    <span class="b88 alt"><b>0₴</b><span>Без реклами</span></span>
+    <a class="b88" href="https://t.me/lvivsosoutage"><b>SOS</b><span>lvivsosoutage</span></a>
+    <a class="b88 alt" href="https://github.com/creaturesees/loebot/actions"><b>GH</b><span>Actions</span></a>
   </div>
-  <p>Дані: графіки й аварійні відключення Львівобленерго, зібрані ботом.<br>
-  Найкраще переглядати при 1024×768 і вище · © 2026 LOE Pulse</p>
+  <p>Дані: Львівобленерго, зібрані ботом</p>
 </footer>
 </div>
 
@@ -1266,13 +1266,33 @@ function showTab() {
   closePicker();
   window.scrollTo(0, 0);
 }
+const STATUS = { gpv: null, acc: null };
+const TARGETS = { both: "канал + бот", channel: "канал", bot: "лише бот", off: "вимкнено" };
+const DMODES = { ping: "з пінгом", noping: "без пінгу", off: "вимкнено" };
+function hm(iso) {
+  const d = new Date(iso); if (isNaN(d)) return "?";
+  const o = {}; for (const x of new Intl.DateTimeFormat("uk-UA", { timeZone: "Europe/Kyiv", hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit", hourCycle: "h23" }).formatToParts(d)) o[x.type] = x.value;
+  return `${o.hour}:${o.minute} ${o.day}.${o.month}`;
+}
 function syncTicker() {
+  const parts = [];
   const m = document.getElementById("meta").textContent.trim();
-  const t = `⚡ ${m ? "Графік " + m : "Графік відключень Львова"}   ★   Новини й зміни графіка: t.me/lvivpoweroutage   ★   Аварійні відключення: t.me/lvivsosoutage   ★   Обери свою групу в календарі   ★   `;
+  if (m) parts.push("Графік LOE " + m);
+  const g = STATUS.gpv;
+  if (g) {
+    const where = [g.sent.channel && "канал", g.sent.bot && "бот", g.sent.discord && "Discord"].filter(Boolean).join(", ") || "нікуди";
+    parts.push(`Останній пост ГПВ: ${hm(g.at)}${g.date ? " (на " + g.date + ")" : ""} → ${where}${g.quiet ? ", тихо" : ""}`);
+    parts.push(`Налаштування на той момент: ГПВ — ${TARGETS[g.target] || g.target}, Discord — ${DMODES[g.discord_mode] || g.discord_mode}`);
+  } else parts.push("Останній пост ГПВ: ще немає даних");
+  const a = STATUS.acc;
+  if (a) parts.push(`@lvivsosoutage: останній пост ${hm(a.at)}, записів ${a.count}`);
+  const t = "⚡ " + parts.join("   ★   ") + "   ★   ";
   document.getElementById("ticker").textContent = t;
   document.getElementById("ticker2").textContent = t;
 }
 new MutationObserver(syncTicker).observe(document.getElementById("meta"), { childList: true, subtree: true, characterData: true });
+for (const [k, f] of [["gpv", "status.json"], ["acc", "acc_status.json"]])
+  fetch(f + "?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(j => { STATUS[k] = j; syncTicker(); }).catch(() => {});
 syncTicker();
 const THEMES = [
   ["auto", '<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>', "Тема: як у системі"],

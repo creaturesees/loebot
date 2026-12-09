@@ -422,13 +422,30 @@ def send(s, changes=None, old_groups=None):
     ok = 0
     to_bot = GPV_TARGET in ("both", "bot")
     to_channel = GPV_TARGET in ("both", "channel") and MAIN_CHANNEL_ID
+    sent = {"bot": 0, "channel": 0, "discord": 0}
     if BOT_TOKEN and CHAT_ID and to_bot:
-        ok += send_telegram(format_post(s, TelegramFmt, changes), image)
+        sent["bot"] = send_telegram(format_post(s, TelegramFmt, changes), image)
     if BOT_TOKEN and to_channel:
-        ok += send_telegram(plain_emoji(format_post(s, TelegramFmt, changes, channel=True)), image, [MAIN_CHANNEL_ID], quiet=False)
-    ok += send_discord(format_post(s, DiscordFmt, changes), image, ping_text(s, changes))
+        sent["channel"] = send_telegram(plain_emoji(format_post(s, TelegramFmt, changes, channel=True)), image, [MAIN_CHANNEL_ID], quiet=False)
+    sent["discord"] = send_discord(format_post(s, DiscordFmt, changes), image, ping_text(s, changes))
+    ok = sum(sent.values())
+    save_status(s, sent)
     if ok == 0 and not (GPV_TARGET == "off" and DISCORD_MODE == "off"):
         raise RuntimeError("Не вдалося надіслати нікуди (ні Telegram, ні Discord)")
+
+
+STATUS_FILE = "status.json"
+
+
+def save_status(s, sent):
+    """Для адмінки на сайті: куди і коли пішов останній пост ГПВ."""
+    try:
+        with open(STATUS_FILE, "w", encoding="utf-8") as f:
+            json.dump({"at": now_kyiv().isoformat(timespec="seconds"), "date": s.get("date"),
+                       "kind": s.get("kind"), "target": GPV_TARGET, "discord_mode": DISCORD_MODE,
+                       "quiet": quiet_hours(), "sent": sent}, f, ensure_ascii=False, indent=1)
+    except Exception as e:
+        print(f"status.json: {e}")
 
 
 def load_prev():

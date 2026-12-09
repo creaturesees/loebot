@@ -203,6 +203,8 @@ def post_channel(rows, now):
             bot.tg_call("sendMessage", data)
     with open(POSTED_FILE, "w") as f:
         f.write(digest)
+    with open("acc_status.json", "w", encoding="utf-8") as f:
+        json.dump({"at": datetime.now(KYIV).isoformat(timespec="seconds"), "count": len(rows)}, f)
     print(f"Канал: надіслано ({len(rows)} записів)")
 
 
