@@ -690,9 +690,9 @@ footer { border-radius: 0 0 11px 11px; }
 .grid .c.off.start, .grid .c.extra.start, .grid .c.cancelled.start, .grid .c.one { box-shadow: inset 0 1px 0 rgba(255,255,255,.35); }
 .grid .t.r.alt { background: rgba(93,137,74,.06); }
 .grid .c.alt:not(.off):not(.extra):not(.cancelled) { filter: brightness(.97); }
-.grid .h.mc { color: #b35d0b; }
+.grid .h.mc { color: #9a4f08; }
 .grid .c.mc:not(.off):not(.extra):not(.cancelled) { filter: brightness(.93) saturate(1.2); }
-.grid .t.r.now { color: #b35d0b; font-weight: 600; box-shadow: inset 3px 0 0 var(--orange); }
+.grid .t.r.now { color: #9a4f08; font-weight: 600; box-shadow: inset 3px 0 0 var(--orange); }
 .grid .c.now { box-shadow: inset 0 2px 0 var(--orange), inset 0 -2px 0 var(--orange); }
 
 /* ===== Що змінилося: картки ===== */
@@ -734,6 +734,146 @@ footer { border-radius: 0 0 11px 11px; }
 :root:not([data-theme="light"]) .changes li .d { color: #dfe8d8; background: #1a2018; border-color: #3a4636; }
 :root:not([data-theme="light"]) .changes li.less .d { color: #a9e08f; background: rgba(111,174,85,.14); border-color: rgba(111,174,85,.4); }
 :root:not([data-theme="light"]) .changes li.more .d { color: #f0a39b; background: rgba(196,90,79,.16); border-color: rgba(196,90,79,.45); }
+}
+
+/* ===== Версії графіка — кнопки з фаскою ===== */
+.ver { border: 1px solid var(--btn-edge); border-radius: 4px; padding: 6px 12px;
+  background: linear-gradient(180deg, var(--btn1), var(--btn2)); box-shadow: inset 0 1px 0 rgba(255,255,255,.7); }
+.ver:hover { background: linear-gradient(180deg, var(--btn1), var(--btn1)); border-color: var(--green); }
+.ver[aria-pressed="true"], .ver[aria-pressed="true"]:hover { background: linear-gradient(180deg, var(--tabA1), var(--tabA2)); color: #fff; border-color: var(--tabA2); box-shadow: inset 0 1px 0 rgba(255,255,255,.3); }
+.ver small { font-size: 12px; }
+
+/* ===== Шапка таблиці й колонка часу ===== */
+.grid .h, .grid .s { background: linear-gradient(180deg, var(--paper), var(--page2)); }
+.grid .h { border-bottom: 1px solid var(--btn-edge); }
+.grid .s { border-bottom: 2px solid var(--tabA2); }
+.grid > .h.t { border-radius: 6px 0 0 0; }
+.grid > .h:nth-child(13) { border-radius: 0 6px 0 0; }
+.grid .h.t, .grid .s.t { color: var(--ink); font-weight: 600; }
+.grid .t.r { background: linear-gradient(90deg, var(--page2), var(--paper)); border-right: 1px solid var(--btn-edge); color: var(--ink); font-size: 14px; font-weight: 500; letter-spacing: .01em; }
+.grid .t.r.alt { background: linear-gradient(90deg, rgba(93,137,74,.12), rgba(93,137,74,.04)); }
+
+/* ===== Аварійні — рядки-картки ===== */
+table.acc { border-collapse: separate; border-spacing: 0 6px; }
+table.acc th { border-bottom: 2px solid var(--tabA2); }
+table.acc th:first-child { border-radius: 6px 0 0 0; }
+table.acc th:last-child { border-radius: 0 6px 0 0; }
+table.acc td { background: linear-gradient(180deg, var(--paper), var(--page2)); border-top: 1px solid var(--btn-edge); border-bottom: 1px solid var(--btn-edge); }
+table.acc td:first-child { border-left: 1px solid var(--btn-edge); border-radius: 6px 0 0 6px; }
+table.acc td:last-child { border-right: 1px solid var(--btn-edge); border-radius: 0 6px 6px 0; }
+table.acc tbody tr:nth-child(even) td { background: linear-gradient(180deg, var(--paper), var(--page2)); }
+table.acc tbody tr:hover td { background: linear-gradient(180deg, rgba(244,160,67,.14), rgba(244,160,67,.06)); border-color: rgba(207,122,24,.45); }
+table.acc td.st { box-shadow: none; padding-left: 14px; color: var(--muted); font-size: 14px; }
+table.acc td.tm { font-weight: 600; }
+table.acc .kd { padding: 3px 11px 3px 8px; border-radius: 12px; font-size: 14px; font-weight: 600;
+  background: color-mix(in srgb, var(--k, var(--off)) 16%, transparent); border: 1px solid color-mix(in srgb, var(--k, var(--off)) 45%, transparent); }
+table.acc .kd i { border-radius: 50%; width: 10px; height: 10px; box-shadow: 0 0 6px var(--k, var(--off)); }
+table.acc .cm { padding-left: 8px; font-style: italic; }
+
+/* ===== Анімації (вимикаються, якщо в системі «менше руху») ===== */
+@media (prefers-reduced-motion: no-preference) {
+  main section:not([hidden]) { animation: sec-in .35s ease both; }
+  @keyframes sec-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  .top { background-image: linear-gradient(105deg, transparent 42%, rgba(255,255,255,.22) 50%, transparent 58%), linear-gradient(180deg, #44703a 0%, #3a642d 50%, #335a26 51%, #3c6530 100%);
+    background-size: 260% 100%, auto; background-repeat: no-repeat; animation: sweep 14s ease-in-out 1s infinite; }
+  @keyframes sweep { 0% { background-position: 130% 0, 0 0; } 12%, 100% { background-position: -30% 0, 0 0; } }
+
+  .led.on { animation: led-on 2.6s ease-in-out infinite alternate; }
+  .led.off { animation: led-off 1.4s ease-in-out infinite alternate; }
+  @keyframes led-on { from { box-shadow: 0 0 3px #5fd23a, inset 0 1px 1px rgba(255,255,255,.6); } to { box-shadow: 0 0 10px #7dea55, inset 0 1px 1px rgba(255,255,255,.6); } }
+  @keyframes led-off { from { box-shadow: 0 0 2px #e0483a, inset 0 1px 1px rgba(255,255,255,.6); filter: brightness(.8); } to { box-shadow: 0 0 9px #ff6a5a, inset 0 1px 1px rgba(255,255,255,.6); filter: brightness(1.1); } }
+
+  .cal .day:not(.empty) { animation: day-in .38s cubic-bezier(.2,.8,.3,1.2) both; animation-delay: calc(var(--i, 0) * 14ms); }
+  @keyframes day-in { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: none; } }
+
+  .grid .c.off, .grid .c.extra, .grid .c.cancelled { animation: bar-in .45s ease-out both; transform-origin: top; }
+  @keyframes bar-in { from { opacity: 0; transform: scaleY(.3); } to { opacity: 1; transform: none; } }
+    .grid > .c:nth-child(13n+2) { animation-delay: 30ms; }
+  .grid > .c:nth-child(13n+3) { animation-delay: 60ms; }
+  .grid > .c:nth-child(13n+4) { animation-delay: 90ms; }
+  .grid > .c:nth-child(13n+5) { animation-delay: 120ms; }
+  .grid > .c:nth-child(13n+6) { animation-delay: 150ms; }
+  .grid > .c:nth-child(13n+7) { animation-delay: 180ms; }
+  .grid > .c:nth-child(13n+8) { animation-delay: 210ms; }
+  .grid > .c:nth-child(13n+9) { animation-delay: 240ms; }
+  .grid > .c:nth-child(13n+10) { animation-delay: 270ms; }
+  .grid > .c:nth-child(13n+11) { animation-delay: 300ms; }
+  .grid > .c:nth-child(13n+12) { animation-delay: 330ms; }
+  .grid > .c:nth-child(13n+13) { animation-delay: 360ms; }
+  .grid > .c:nth-child(13n+0) { animation-delay: 360ms; }
+
+  .changes li { animation: card-in .4s ease both; }
+  .changes li:nth-child(2) { animation-delay: .07s; } .changes li:nth-child(3) { animation-delay: .14s; }
+  .changes li:nth-child(4) { animation-delay: .21s; } .changes li:nth-child(n+5) { animation-delay: .28s; }
+  @keyframes card-in { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: none; } }
+
+  table.acc tbody tr { animation: row-in .35s ease both; }
+  ROW  .grid > .c:nth-child(13n+2) { animation-delay: 30ms; }
+  .grid > .c:nth-child(13n+3) { animation-delay: 60ms; }
+  .grid > .c:nth-child(13n+4) { animation-delay: 90ms; }
+  .grid > .c:nth-child(13n+5) { animation-delay: 120ms; }
+  .grid > .c:nth-child(13n+6) { animation-delay: 150ms; }
+  .grid > .c:nth-child(13n+7) { animation-delay: 180ms; }
+  .grid > .c:nth-child(13n+8) { animation-delay: 210ms; }
+  .grid > .c:nth-child(13n+9) { animation-delay: 240ms; }
+  .grid > .c:nth-child(13n+10) { animation-delay: 270ms; }
+  .grid > .c:nth-child(13n+11) { animation-delay: 300ms; }
+  .grid > .c:nth-child(13n+12) { animation-delay: 330ms; }
+  .grid > .c:nth-child(13n+13) { animation-delay: 360ms; }
+  .grid > .c:nth-child(13n+0) { animation-delay: 360ms; }
+  @keyframes row-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  .kpis div, .bot-box { animation: sec-in .4s ease both; }
+  .kpis div:nth-child(2), .bot-box:nth-child(2) { animation-delay: .06s; }
+  .kpis div:nth-child(3), .bot-box:nth-child(3) { animation-delay: .12s; }
+  .kpis div:nth-child(4) { animation-delay: .18s; }
+
+  .tabs a { transition: transform .15s ease, background .15s ease; }
+  .tabs a:not([aria-current="page"]):hover { transform: translateY(-2px); }
+  .btn, .chip, .ver, .nav button, .lcd, .logout, .theme { transition: transform .1s ease, box-shadow .15s ease, background .15s ease, border-color .15s ease; }
+  .btn:active, .chip:active, .ver:active, .nav button:active, .logout:active, .theme:active { transform: translateY(1px) scale(.98); }
+  .lcd:hover { transform: translateY(-1px); box-shadow: inset 0 2px 4px rgba(0,0,0,.6), 0 0 0 1px #8cc06f, 0 0 12px rgba(140,192,111,.35); }
+  .brand img { transition: transform .3s ease, filter .3s ease; }
+  .brand:hover img { transform: rotate(-4deg) scale(1.05); filter: drop-shadow(0 2px 6px rgba(244,160,67,.6)); }
+  .changes li, .bot-box, .versions { transition: transform .15s ease, box-shadow .15s ease; }
+  .changes li:hover { transform: translateX(3px); }
+}
+:root[data-theme="dark"] .ver { border-color: #0e110d; background: linear-gradient(180deg, #3d453c 0%, #2e342d 48%, #262b25 52%, #2b302a 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.14); color: #e3eadd; }
+:root[data-theme="dark"] .ver:hover { border-color: #8cc06f; background: linear-gradient(180deg, #485147, #323831); }
+:root[data-theme="dark"] .ver small { color: #b6c2ae; }
+:root[data-theme="dark"] .ver[aria-pressed="true"], :root[data-theme="dark"] .ver[aria-pressed="true"]:hover { background: linear-gradient(180deg, #557a48 0%, #46613b 50%, #3a5331 51%, #42603a 100%); border-color: #2c3e25; color: #fff; }
+:root[data-theme="dark"] .ver[aria-pressed="true"] small { color: #fff; opacity: 1; }
+:root[data-theme="dark"] .grid .h, :root[data-theme="dark"] .grid .s { background: linear-gradient(180deg, #2a3227, #1c2219); }
+:root[data-theme="dark"] .grid .h { border-bottom-color: #0d100c; }
+:root[data-theme="dark"] .grid .s { border-bottom-color: #4f6b43; }
+:root[data-theme="dark"] .grid .h.t, :root[data-theme="dark"] .grid .s.t { color: #e3eadd; }
+:root[data-theme="dark"] .grid .t.r { background: linear-gradient(90deg, #1e251b, #232b20); border-right-color: #0d100c; color: #dfe8d8; }
+:root[data-theme="dark"] .grid .t.r.alt { background: linear-gradient(90deg, #252e22, #2a3427); }
+:root[data-theme="dark"] table.acc td, :root[data-theme="dark"] table.acc tbody tr:nth-child(even) td { background: linear-gradient(180deg, #222a1f, #191f17); border-color: #0d100c; }
+:root[data-theme="dark"] table.acc td:first-child { border-left-color: #0d100c; }
+:root[data-theme="dark"] table.acc td:last-child { border-right-color: #0d100c; }
+:root[data-theme="dark"] table.acc tbody tr:hover td { background: linear-gradient(180deg, #2f2a1c, #221f15); border-color: rgba(244,160,67,.45); }
+:root[data-theme="dark"] table.acc td.st { color: #b6c2ae; }
+:root[data-theme="dark"] table.acc .kd { color: #eef4ea; }
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) .ver { border-color: #0e110d; background: linear-gradient(180deg, #3d453c 0%, #2e342d 48%, #262b25 52%, #2b302a 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.14); color: #e3eadd; }
+:root:not([data-theme="light"]) .ver:hover { border-color: #8cc06f; background: linear-gradient(180deg, #485147, #323831); }
+:root:not([data-theme="light"]) .ver small { color: #b6c2ae; }
+:root:not([data-theme="light"]) .ver[aria-pressed="true"], :root:not([data-theme="light"]) .ver[aria-pressed="true"]:hover { background: linear-gradient(180deg, #557a48 0%, #46613b 50%, #3a5331 51%, #42603a 100%); border-color: #2c3e25; color: #fff; }
+:root:not([data-theme="light"]) .ver[aria-pressed="true"] small { color: #fff; opacity: 1; }
+:root:not([data-theme="light"]) .grid .h, :root:not([data-theme="light"]) .grid .s { background: linear-gradient(180deg, #2a3227, #1c2219); }
+:root:not([data-theme="light"]) .grid .h { border-bottom-color: #0d100c; }
+:root:not([data-theme="light"]) .grid .s { border-bottom-color: #4f6b43; }
+:root:not([data-theme="light"]) .grid .h.t, :root:not([data-theme="light"]) .grid .s.t { color: #e3eadd; }
+:root:not([data-theme="light"]) .grid .t.r { background: linear-gradient(90deg, #1e251b, #232b20); border-right-color: #0d100c; color: #dfe8d8; }
+:root:not([data-theme="light"]) .grid .t.r.alt { background: linear-gradient(90deg, #252e22, #2a3427); }
+:root:not([data-theme="light"]) table.acc td, :root:not([data-theme="light"]) table.acc tbody tr:nth-child(even) td { background: linear-gradient(180deg, #222a1f, #191f17); border-color: #0d100c; }
+:root:not([data-theme="light"]) table.acc td:first-child { border-left-color: #0d100c; }
+:root:not([data-theme="light"]) table.acc td:last-child { border-right-color: #0d100c; }
+:root:not([data-theme="light"]) table.acc tbody tr:hover td { background: linear-gradient(180deg, #2f2a1c, #221f15); border-color: rgba(244,160,67,.45); }
+:root:not([data-theme="light"]) table.acc td.st { color: #b6c2ae; }
+:root:not([data-theme="light"]) table.acc .kd { color: #eef4ea; }
 }
 </style>
 </head>
@@ -1112,7 +1252,7 @@ function renderCal() {
     const [bg, dark] = heat(min);
     const b = document.createElement("button");
     b.className = "day" + (min == null ? " nodata" : "") + (dark ? " dark" : "") + (k === selected ? " sel" : "") + (k === today ? " today" : "");
-    b.style.background = bg;
+    b.style.background = bg; b.style.setProperty("--i", first + d - 1);
     const badge = info && info.updates ? `<span class="badge" title="Змін графіка за день"><span class="ar">↻ </span>${info.updates}</span>` : "";
     b.innerHTML = `<div class="top-row"><b>${d}</b>${badge}</div><span>${min == null ? "—" : `${hoursShort(min)}<span class="u"> год</span>`}</span>`;
     b.onclick = () => { selected = k; versionIdx = null; render(); document.getElementById("daySec").scrollIntoView({ behavior: "smooth" }); };
@@ -1463,7 +1603,7 @@ function renderAcc() {
   body.innerHTML = `<table class="acc">
     <tr><th class="hide-sm">Населений пункт</th><th>Вулиця</th><th>Будинки</th><th class="hide-sm">Тип</th><th>Вимкнено</th><th>Орієнт. увімкнуть</th></tr>
     ${rows.map(r => { const k = KINDS[r.kind]; return `<tr><td class="st hide-sm" style="--k:${k[1]}"${r.otg ? ` title="${esc(r.otg)} громада"` : ""}>${esc(r.city)}</td><td class="sn" style="--k:${k[1]}">${esc(r.street)}<small class="cty">${esc(r.city)}</small></td><td>${esc(r.houses.join(", ") || "—")}${r.comment ? `<small class="cm cm-sm">${esc(r.comment)}</small>` : ""}</td>
-      <td class="hide-sm kt"><span class="kd"><i style="background:${k[1]}"></i>${esc(k[0])}</span>${r.comment ? `<small class="cm">${esc(r.comment)}</small>` : ""}</td><td class="tm">${esc(accTime(r.from))}</td><td class="tm">${esc(accTime(r.to))}</td></tr>`; }).join("")}
+      <td class="hide-sm kt"><span class="kd" style="--k:${k[1]}"><i style="background:${k[1]}"></i>${esc(k[0])}</span>${r.comment ? `<small class="cm">${esc(r.comment)}</small>` : ""}</td><td class="tm">${esc(accTime(r.from))}</td><td class="tm">${esc(accTime(r.to))}</td></tr>`; }).join("")}
   </table>`;
 }
 
