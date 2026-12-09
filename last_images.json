@@ -57,5 +57,22 @@
   "url": "https://api.loe.lviv.ua/media/6b19a3382206f_GPV.png",
   "error": "горизонтальна картинка, очікую мобільну",
   "v": 6
+ },
+ "f92c74678d98bcec882706344d10958ec0bea5477f8d658f81ca7d85de05dff2": {
+  "url": "https://api.loe.lviv.ua/media/6b19add923dc6_GPV-mobile.png",
+  "date": "10.12.2026",
+  "updated": "21:36 09.12.2026",
+  "v": 6
+ },
+ "d97b90801dc0c08e58382cc988cf8fd2c121da38229ff83b13633c3182d5ed06": {
+  "url": "https://api.loe.lviv.ua/media/6b19add8d40ff_GPV.png",
+  "error": "горизонтальна картинка, очікую мобільну",
+  "v": 6
+ },
+ "5693e1b85ea8b50a21077e0a1a4bdc06d5f51f326e3d5ac2d8942640654c4f85": {
+  "url": "https://cdn4.telesco.pe/file/o3IJFpkBNjllqv7CjcYfJjlUZpaSuVeJdQM5uxae0fLtccRH7vpmDLFb8P79RSig5mCEsIeszIA28c_Q2Y-w9y0wrBC8DIcikED6hgST3LDTv0ge6aw2xvFkeqefU2WeSeu0-Y6CQWx6dbMPTIYfIIwfAjQdnBlMohy1k5jJ3Gz",
+  "date": "10.12.2026",
+  "updated": "21:36 09.12.2026",
+  "v": 6
  }
 }
