@@ -13,7 +13,7 @@ from PIL import Image
 BASE = "https://api.loe.lviv.ua"
 TG_CHANNEL = os.environ.get("LOE_TG_CHANNEL", "lvivoblenergo")
 TG_POSTS = 5
-VERSION = 5
+VERSION = 6
 VARIANTS = [(2160, 150), (1620, 150), (2160, 130), (2700, 150), (1080, 150), (1620, 130)]
 STATE = "last_images.json"
 GROUPS = [f"{a}.{b}" for a in range(1, 7) for b in (1, 2)]
@@ -72,7 +72,7 @@ def norm_time(t):
 def parse_column(text, side):
     cards = []
     for line in text.splitlines():
-        if re.search(r"лектроенерг", line):
+        if re.search(r"ектро\s?ен|енергі|лектро", line):
             cards.append({"off": "нема" in line, "iv": []})
             continue
         if not cards:
@@ -83,7 +83,7 @@ def parse_column(text, side):
                 raise ValueError(f"{a}–{b}")
             cards[-1]["iv"].append([a, b])
     if len(cards) != 6:
-        raise ValueError(f"карток {len(cards)} з 6")
+        raise ValueError(f"карток {len(cards)} з 6 (колонка {side}: " + " | ".join(x for x in text.splitlines() if x.strip())[:400] + ")")
     groups = {}
     for n, c in enumerate(cards, 1):
         g = f"{n}.{side}"
