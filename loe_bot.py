@@ -4,6 +4,7 @@ import html
 import json
 import os
 import re
+import time
 from datetime import datetime, timezone
 
 import requests
@@ -79,6 +80,7 @@ def fetch_schedules():
     r = requests.get(API_URL, params={"_": int(datetime.now(timezone.utc).timestamp())},
                      headers=HEADERS, timeout=60)
     r.raise_for_status()
+    print(f"API: age={r.headers.get('Age', '-')} cache={r.headers.get('cf-cache-status', '-')}")
     data = r.json()
 
     if isinstance(data, dict):
@@ -429,7 +431,8 @@ def append_history(s):
         w.writerows(rows)
 
 
-def main():
+def run_once():
+    sent = False
     seen = set()
     if os.path.exists(STATE_FILE):
         seen = {line.strip() for line in open(STATE_FILE) if line.strip()}
@@ -437,6 +440,8 @@ def main():
     prev_changed = False
 
     schedules = fetch_schedules()
+    for s in schedules:
+        print("У API:", s.get("date") or "текст", s.get("updated", ""))
     current = []
     for s in schedules:
         h = item_hash(s)
@@ -448,6 +453,7 @@ def main():
             old, changes = None, None
         if h not in seen:
             send(s, changes, old)
+            sent = True
             append_history(s)
             print("Надіслано:", s.get("date") or s.get("text", "")[:40])
         if s["kind"] == "schedule" and prev.get(s["date"]) != s["groups"]:
@@ -464,7 +470,17 @@ def main():
             f.write("\n".join(current) + "\n")
     else:
         print("Змін немає")
+    return sent or prev_changed
 
+
+def main():
+    changed = run_once()
+    if not changed and os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":
+        for _ in range(4):
+            print("Запуск від сторожа, але змін не видно – перевіряю ще раз за 30 с")
+            time.sleep(30)
+            if run_once():
+                break
     if HC_URL:
         requests.get(HC_URL, timeout=10)
 
