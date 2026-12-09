@@ -13,11 +13,11 @@ from PIL import Image
 BASE = "https://api.loe.lviv.ua"
 TG_CHANNEL = os.environ.get("LOE_TG_CHANNEL", "lvivoblenergo")
 TG_POSTS = 5
-VERSION = 2
+VERSION = 4
 STATE = "last_images.json"
 GROUPS = [f"{a}.{b}" for a in range(1, 7) for b in (1, 2)]
-RE_LABEL = re.compile(r"^\s*([1-6])[.,]\s?([12])\s*$")
-RE_IV = re.compile(r"з\s*(\d{1,2}[:.]\d{2})\s*по\s*(\d{1,2}[:.]\d{2})")
+RE_LABEL = re.compile(r"^\s*([1-6])[.,]?\s?([12])\s*$")
+RE_IV = re.compile(r"(\d{1,2}[:.]\d{2})\s*по\s*(\d{1,2}[:.]\d{2})")
 RE_DATE = re.compile(r"(\d{2})[.,](\d{2})[.,](20\d{2})")
 RE_UPD = re.compile(r"станом\s+на\s+(\d{1,2}[:.]\d{2})\s+(\d{2})[.,](\d{2})[.,](20\d{2})")
 
@@ -69,37 +69,33 @@ def norm_time(t):
 
 
 def parse_column(text, side):
-    groups, cur, off = {}, None, set()
+    cards = []
     for line in text.splitlines():
-        lab = RE_LABEL.match(line)
-        if lab:
-            cur = f"{lab.group(1)}.{lab.group(2)}"
-            if lab.group(2) != side or cur in groups:
-                raise ValueError(f"неочікувана група {cur}")
-            groups[cur] = []
+        if re.search(r"лектроенерг", line):
+            cards.append({"off": "нема" in line, "iv": []})
             continue
-        if cur is None:
+        if not cards:
             continue
-        if "немає" in line:
-            off.add(cur)
         for a, b in RE_IV.findall(line):
             a, b = norm_time(a), norm_time(b)
             if a >= b and b != "24:00":
-                raise ValueError(f"{cur}: {a}–{b}")
-            groups[cur].append([a, b])
-    for g in groups:
-        if (g in off) != bool(groups[g]):
+                raise ValueError(f"{a}–{b}")
+            cards[-1]["iv"].append([a, b])
+    if len(cards) != 6:
+        raise ValueError(f"карток {len(cards)} з 6")
+    groups = {}
+    for n, c in enumerate(cards, 1):
+        g = f"{n}.{side}"
+        if c["off"] != bool(c["iv"]):
             raise ValueError(f"{g}: не збігається «немає» і години")
+        groups[g] = c["iv"]
     return groups
 
 
-def read_image(data):
-    im = Image.open(io.BytesIO(data)).convert("L")
-    w, h = im.size
-    if w > h:
-        raise ValueError("горизонтальна картинка, очікую мобільну")
-    scale = 2 if w < 1500 else 1
-    im = im.resize((w * scale, h * scale), Image.LANCZOS).point(lambda v: 255 if v > 150 else 0)
+def read_variant(gray, width, threshold):
+    w, h = gray.size
+    k = width / w
+    im = gray.resize((width, round(h * k)), Image.LANCZOS).point(lambda v: 255 if v > threshold else 0)
     w, h = im.size
     head = ocr(im.crop((0, 0, w, int(h * 0.12))))
     foot = ocr(im.crop((0, int(h * 0.88), w, h)))
@@ -108,23 +104,33 @@ def read_image(data):
         groups = {}
         groups.update(parse_column(left, "1"))
         groups.update(parse_column(right, "2"))
+        if sorted(groups) != sorted(GROUPS):
+            raise ValueError(f"розпізнано груп {len(groups)} з 12")
     except ValueError:
-        print("OCR текст зліва:", " | ".join(x for x in left.splitlines() if x.strip())[:700])
-        print("OCR текст справа:", " | ".join(x for x in right.splitlines() if x.strip())[:700])
+        print(f"OCR [{width}/{threshold}] зліва:", " | ".join(x for x in left.splitlines() if x.strip())[:600])
+        print(f"OCR [{width}/{threshold}] справа:", " | ".join(x for x in right.splitlines() if x.strip())[:600])
         raise
-    if sorted(groups) != sorted(GROUPS):
-        raise ValueError(f"розпізнано груп {len(groups)} з 12")
     d = RE_DATE.search(head)
     u = RE_UPD.search(foot.replace("\n", " "))
     if not d or not u:
         raise ValueError("не знайдено дату або «станом на»")
-    date = f"{d.group(1)}.{d.group(2)}.{d.group(3)}"
     uh, um = map(int, re.split(r"[:.]", u.group(1)))
     if not (0 <= uh < 24 and 0 <= um < 60):
         raise ValueError("неправильний час «станом на»")
-    updated = f"{uh:02d}:{um:02d} {u.group(2)}.{u.group(3)}.{u.group(4)}"
-    return {"kind": "schedule", "date": date, "updated": updated,
+    return {"kind": "schedule", "date": f"{d.group(1)}.{d.group(2)}.{d.group(3)}",
+            "updated": f"{uh:02d}:{um:02d} {u.group(2)}.{u.group(3)}.{u.group(4)}",
             "groups": {g: groups[g] for g in GROUPS}, "source": "image"}
+
+
+def read_image(data):
+    gray = Image.open(io.BytesIO(data)).convert("L")
+    if gray.width > gray.height:
+        raise ValueError("горизонтальна картинка, очікую мобільну")
+    a = read_variant(gray, 2160, 150)
+    b = read_variant(gray, 1620, 170)
+    if a != b:
+        raise ValueError("два прочитання не збіглися")
+    return a
 
 
 def image_urls(items):
