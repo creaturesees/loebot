@@ -76,12 +76,24 @@ async function tg(env, method, body) {
   return res;
 }
 
-async function panel(env) {
-  const cur = (await getVar(env, "GPV_TARGET")) || "both";
-  const channel = await getVar(env, "MAIN_CHANNEL_ID");
-  const text = `<b>Куди надсилати графік ГПВ</b>\n\nЗараз: <b>${TARGETS[cur] || cur}</b>` +
-    (channel ? `\nКанал: ${channel}` : "");
-  const keyboard = Object.entries(TARGETS).map(([id, label]) => [{ text: (id === cur ? "✅ " : "") + label, callback_data: `gpv:${id}` }]);
+const PANELS = {
+  gpv: {
+    variable: "GPV_TARGET", fallback: "both", title: "Куди надсилати графік ГПВ",
+    options: TARGETS,
+    extra: async env => { const ch = await getVar(env, "MAIN_CHANNEL_ID"); return ch ? `\nКанал: ${ch}` : ""; },
+  },
+  dc: {
+    variable: "DISCORD_MODE", fallback: "ping", title: "Discord",
+    options: { ping: "🔔 Пост + пінг ролі", noping: "🔕 Пост без пінгу", off: "⛔️ Не надсилати" },
+    extra: async () => "",
+  },
+};
+
+async function panel(env, key) {
+  const p = PANELS[key];
+  const cur = (await getVar(env, p.variable)) || p.fallback;
+  const text = `<b>${p.title}</b>\n\nЗараз: <b>${p.options[cur] || cur}</b>` + (await p.extra(env));
+  const keyboard = Object.entries(p.options).map(([id, label]) => [{ text: (id === cur ? "✅ " : "") + label, callback_data: `${key}:${id}` }]);
   return { text, parse_mode: "HTML", reply_markup: { inline_keyboard: keyboard } };
 }
 
@@ -91,17 +103,20 @@ async function onTelegram(update, env) {
   const from = (msg || cb || {}).from || {};
   const owners = String(env.OWNER_ID || "").split(",").map(x => x.trim()).filter(Boolean);
   if (!owners.includes(String(from.id))) { console.log(`Ігнорую ${from.id}: немає в OWNER_ID`); return; }
-  if (msg && /^\/(start|gpv|settings)\b/.test(msg.text || "")) {
-    await tg(env, "sendMessage", { chat_id: msg.chat.id, ...(await panel(env)) });
-  } else if (cb && /^gpv:(both|channel|bot|off)$/.test(cb.data || "")) {
-    const value = cb.data.slice(4);
-    try {
-      await setVar(env, "GPV_TARGET", value);
-      await tg(env, "answerCallbackQuery", { callback_query_id: cb.id, text: `Збережено: ${TARGETS[value]}` });
-      await tg(env, "editMessageText", { chat_id: cb.message.chat.id, message_id: cb.message.message_id, ...(await panel(env)) });
-    } catch (e) {
-      await tg(env, "answerCallbackQuery", { callback_query_id: cb.id, text: "Помилка: " + e.message.slice(0, 150), show_alert: true });
-    }
+  const cmd = msg && ((msg.text || "").match(/^\/(start|gpv|settings|discord)\b/) || [])[1];
+  if (cmd) {
+    await tg(env, "sendMessage", { chat_id: msg.chat.id, ...(await panel(env, cmd === "discord" ? "dc" : "gpv")) });
+    return;
+  }
+  const m = cb && (cb.data || "").match(/^(gpv|dc):(\w+)$/);
+  if (!m || !(m[2] in PANELS[m[1]].options)) return;
+  const [, key, value] = m;
+  try {
+    await setVar(env, PANELS[key].variable, value);
+    await tg(env, "answerCallbackQuery", { callback_query_id: cb.id, text: `Збережено: ${PANELS[key].options[value]}` });
+    await tg(env, "editMessageText", { chat_id: cb.message.chat.id, message_id: cb.message.message_id, ...(await panel(env, key)) });
+  } catch (e) {
+    await tg(env, "answerCallbackQuery", { callback_query_id: cb.id, text: "Помилка: " + e.message.slice(0, 150), show_alert: true });
   }
 }
 
@@ -163,7 +178,7 @@ export default {
       const hook = await tg(env, "setWebhook", {
         url: `${url.origin}/tg`, secret_token: env.TG_SECRET, allowed_updates: ["message", "callback_query"],
       });
-      const cmds = await tg(env, "setMyCommands", { commands: [{ command: "gpv", description: "куди надсилати графік ГПВ" }] });
+      const cmds = await tg(env, "setMyCommands", { commands: [{ command: "gpv", description: "куди надсилати графік ГПВ" }, { command: "discord", description: "пінг і надсилання в Discord" }] });
       return new Response(JSON.stringify({ webhook: hook, commands: cmds }, null, 1), { headers: { "content-type": "application/json; charset=utf-8" } });
     }
     const snap = await snapshot().catch(e => ({ error: e.message }));

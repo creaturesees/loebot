@@ -30,6 +30,7 @@ jobs:
           CHAT_ID: ${{ secrets.CHAT_ID }}
           MAIN_CHANNEL_ID: ${{ secrets.MAIN_CHANNEL_ID || vars.MAIN_CHANNEL_ID }}
           GPV_TARGET: ${{ vars.GPV_TARGET }}
+          DISCORD_MODE: ${{ vars.DISCORD_MODE }}
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
           DISCORD_ROLE_ID: ${{ secrets.DISCORD_ROLE_ID }}
           HC_URL: ${{ secrets.HC_URL }}

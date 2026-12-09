@@ -12,6 +12,7 @@ BOT_TOKEN = os.environ.get("BOT_TOKEN", "")
 CHAT_ID = os.environ.get("CHAT_ID", "")
 MAIN_CHANNEL_ID = os.environ.get("MAIN_CHANNEL_ID", "").strip()
 GPV_TARGET = (os.environ.get("GPV_TARGET", "") or "both").strip().lower()
+DISCORD_MODE = (os.environ.get("DISCORD_MODE", "") or "ping").strip().lower()
 HC_URL = os.environ.get("HC_URL", "")
 DISCORD_WEBHOOK = os.environ.get("DISCORD_WEBHOOK", "").strip()
 DISCORD_ROLE_ID = os.environ.get("DISCORD_ROLE_ID", "").strip()
@@ -348,9 +349,9 @@ def discord_post(payload, image=None):
 
 
 def send_discord(text, image=None, ping_text=None):
-    if not DISCORD_WEBHOOK:
+    if not DISCORD_WEBHOOK or DISCORD_MODE == "off":
         return 0
-    if DISCORD_ROLE_ID and not quiet_hours():
+    if DISCORD_ROLE_ID and DISCORD_MODE == "ping" and not quiet_hours():
         content = f"<@&{DISCORD_ROLE_ID}>" + (f" {ping_text}" if ping_text else "")
         r = discord_post({"content": content, "allowed_mentions": {"roles": [DISCORD_ROLE_ID]}})
         if not r.ok:
@@ -380,7 +381,7 @@ def send(s, changes=None, old_groups=None):
     if BOT_TOKEN and to_channel:
         ok += send_telegram(plain_emoji(format_post(s, TelegramFmt, changes, channel=True)), image, [MAIN_CHANNEL_ID], quiet=False)
     ok += send_discord(format_post(s, DiscordFmt, changes), image, ping_text(s, changes))
-    if ok == 0 and GPV_TARGET != "off":
+    if ok == 0 and not (GPV_TARGET == "off" and DISCORD_MODE == "off"):
         raise RuntimeError("Не вдалося надіслати нікуди (ні Telegram, ні Discord)")
 
 
