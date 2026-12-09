@@ -295,150 +295,170 @@ footer a { color: var(--green-dark); font-weight: 600; text-decoration: none; }
   table.sum td, table.sum th { padding: 10px 6px; font-size: 14px; }
 }
 
-/* ===== Y2K / web 2.0 шар ===== */
+
+/* ===== Сайт у стилі 2000-х ===== */
 :root {
-  --y2k-page: #eef2ea;
-  --y2k-stripe: rgba(93,137,74,.06);
-  --y2k-panel: #ffffff;
-  --y2k-edge: #c9d3c1;
-  --y2k-bar1: #4f7a3e; --y2k-bar2: #3a5c2d;
-  --y2k-btn1: #ffffff; --y2k-btn2: #e4eadf; --y2k-btn-edge: #b6c2ad;
-  --y2k-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 8px 22px rgba(40,60,30,.10);
+  --page: #dfe7d8; --page2: #f4f7f1; --frame: #8f9f86; --paper: #ffffff;
+  --tab1: #fdfdfb; --tab2: #dfe3d9; --tab-edge: #9aa597; --tab-ink: #2c3a28;
+  --tabA1: #63775a; --tabA2: #2f3c2b;
+  --foot1: #eef1eb; --foot2: #d9dfd3;
+  --link: #2f5d1f; --h-ink: #3a5c2d;
+  --btn1: #ffffff; --btn2: #e2e8dc; --btn-edge: #a9b5a0;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --y2k-page: #0d120c; --y2k-stripe: rgba(141,190,110,.05);
-    --y2k-panel: #141b12; --y2k-edge: #2c3a28;
-    --y2k-bar1: #3b5c2f; --y2k-bar2: #26401d;
-    --y2k-btn1: #26311f; --y2k-btn2: #1a2316; --y2k-btn-edge: #3a4a33;
-    --y2k-shadow: 0 1px 0 rgba(255,255,255,.04) inset, 0 8px 22px rgba(0,0,0,.45);
+    --page: #0b0f0a; --page2: #121811; --frame: #33422e; --paper: #141a12;
+    --tab1: #2a3426; --tab2: #1a2117; --tab-edge: #3d4c37; --tab-ink: #cfdcc6;
+    --tabA1: #6f8d5f; --tabA2: #3a5230;
+    --foot1: #182015; --foot2: #10160e; --link: #9fd07f; --h-ink: #a9d48c;
+    --btn1: #2a3426; --btn2: #1b2318; --btn-edge: #3d4c37;
   }
 }
 :root[data-theme="dark"] {
-  --y2k-page: #0d120c; --y2k-stripe: rgba(141,190,110,.05);
-  --y2k-panel: #141b12; --y2k-edge: #2c3a28;
-  --y2k-bar1: #3b5c2f; --y2k-bar2: #26401d;
-  --y2k-btn1: #26311f; --y2k-btn2: #1a2316; --y2k-btn-edge: #3a4a33;
-  --y2k-shadow: 0 1px 0 rgba(255,255,255,.04) inset, 0 8px 22px rgba(0,0,0,.45);
+  --page: #0b0f0a; --page2: #121811; --frame: #33422e; --paper: #141a12;
+  --tab1: #2a3426; --tab2: #1a2117; --tab-edge: #3d4c37; --tab-ink: #cfdcc6;
+  --tabA1: #6f8d5f; --tabA2: #3a5230;
+  --foot1: #182015; --foot2: #10160e; --link: #9fd07f; --h-ink: #a9d48c;
+  --btn1: #2a3426; --btn2: #1b2318; --btn-edge: #3d4c37;
 }
-html, body { background: var(--y2k-page); }
-body { background-image: repeating-linear-gradient(135deg, var(--y2k-stripe) 0 2px, transparent 2px 9px); background-attachment: fixed; }
-
+html { background: linear-gradient(180deg, var(--page2) 0, var(--page) 320px) no-repeat, var(--page); min-height: 100%; }
+body {
+  background: transparent; padding: 1px 0;
+  font-family: Verdana, Tahoma, "Fira Sans", sans-serif; font-size: 14px;
+}
+.side, .scrim, .burger { display: none !important; }
+.shell {
+  margin: 22px auto 30px; padding: 0; max-width: 1020px; min-height: 0;
+  background: var(--paper); border: 1px solid var(--frame);
+  box-shadow: 0 0 0 4px rgba(255,255,255,.35), 0 10px 30px rgba(0,0,0,.18);
+}
 .top {
-  background: linear-gradient(180deg, #86b46f 0%, #5d894a 48%, #4f7a3e 52%, #5a8647 100%);
+  position: relative; inset: auto; height: auto; z-index: 1;
+  display: flex; align-items: center; gap: 16px; padding: 14px 18px;
+  background: linear-gradient(180deg, #8dbb74 0%, #5d894a 50%, #4c7a3b 51%, #5f8d4b 100%);
   border-bottom: 1px solid #2c4622;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 2px 10px rgba(0,0,0,.25);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.5);
 }
-.top .meta { font-family: Tahoma, Verdana, "Fira Sans", sans-serif; font-size: 12px; letter-spacing: .02em; text-shadow: 0 1px 0 rgba(0,0,0,.3); }
-.burger, .theme { border-radius: 4px; }
-.burger:hover, .theme:hover { background: rgba(255,255,255,.18); box-shadow: inset 0 1px 0 rgba(255,255,255,.35); }
+.brand { height: auto; flex: none; }
+.brand img { height: 46px; filter: drop-shadow(0 2px 2px rgba(0,0,0,.35)); }
+.brand-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.brand-text b { font: bold 24px/1 "Trebuchet MS", Verdana, sans-serif; color: #fff; text-shadow: 0 1px 0 #2c4622, 0 2px 4px rgba(0,0,0,.35); letter-spacing: -.01em; }
+.brand-text small { font: 11px/1.2 Verdana, Tahoma, sans-serif; color: #fde7c4; text-shadow: 0 1px 0 rgba(0,0,0,.35); }
+.top .meta { margin-left: auto; font: 11px Verdana, Tahoma, sans-serif; color: #eaf3e3; text-align: right; text-shadow: 0 1px 0 rgba(0,0,0,.35); display: block; }
+.theme { width: 30px; height: 30px; border: 1px solid rgba(0,0,0,.35); border-radius: 4px; background: linear-gradient(180deg, rgba(255,255,255,.35), rgba(255,255,255,.08)); box-shadow: inset 0 1px 0 rgba(255,255,255,.5); }
+.theme svg { width: 16px; height: 16px; }
+.ticker { overflow: hidden; white-space: nowrap; background: #1d2a18; border-bottom: 1px solid #000; color: #ffd27a; font: bold 11px/22px Verdana, Tahoma, sans-serif; }
+.ticker-in { display: inline-block; animation: ticker 40s linear infinite; padding-left: 100%; }
+.ticker-in span { padding-right: 40px; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .ticker-in { animation: none; padding-left: 12px; } .ticker-in span + span { display: none; } }
 
-.side {
-  background: #182214 repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 3px);
-  border-right: 1px solid #0c120a;
-  box-shadow: inset -1px 0 0 rgba(255,255,255,.05);
+.tabs {
+  display: flex; flex-direction: row; gap: 3px; height: auto; padding: 12px 14px 0;
+  background: linear-gradient(180deg, var(--paper), var(--page2));
+  border-bottom: 4px solid var(--tabA2); overflow-x: auto; scrollbar-width: none; margin: 0; width: auto; border-top: 0;
 }
-.side-label { font-family: Tahoma, Verdana, sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: .18em; color: #8fbf73; }
-.tabs a { border-top: 1px solid rgba(255,255,255,.04); border-bottom: 1px solid rgba(0,0,0,.35); }
-.tabs a:hover { background: linear-gradient(90deg, rgba(141,190,110,.16), transparent); }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs a {
+  flex: none; display: block; padding: 7px 20px 6px; margin: 0; box-shadow: none;
+  font: bold 12px Verdana, Tahoma, sans-serif; color: var(--tab-ink); text-decoration: none;
+  background: linear-gradient(180deg, var(--tab1), var(--tab2));
+  border: 1px solid var(--tab-edge); border-bottom: 0; border-radius: 6px 6px 0 0;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.8);
+}
+.tabs a:hover { background: linear-gradient(180deg, var(--tab1), var(--tab1)); color: var(--tab-ink); text-decoration: underline; }
 .tabs a[aria-current="page"] {
-  background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.04) 50%, rgba(0,0,0,.08) 50%, rgba(255,255,255,.02));
-  box-shadow: inset 3px 0 0 var(--orange), inset 0 0 18px rgba(237,149,44,.12);
+  color: #fff; border-color: var(--tabA2);
+  background: linear-gradient(180deg, var(--tabA1), var(--tabA2));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.3); text-shadow: 0 1px 0 rgba(0,0,0,.4);
 }
-.tabs a[aria-current="page"] svg { filter: drop-shadow(0 0 4px rgba(237,149,44,.7)); }
-.side-foot { border-top: 1px solid rgba(255,255,255,.06); }
 
-main section[data-tab] {
-  margin-top: 26px; padding: 0 0 22px;
-  background: var(--y2k-panel);
-  border: 1px solid var(--y2k-edge); border-radius: 7px;
-  box-shadow: var(--y2k-shadow);
-  overflow: visible;
-}
-main section[data-tab] > :not(.bar) { margin-left: 20px; margin-right: 20px; }
-main section[data-tab] > .bar {
-  margin: 0 0 20px; padding: 11px 16px 11px 14px; align-items: center;
-  background: linear-gradient(180deg, var(--y2k-bar1), var(--y2k-bar2));
-  border-bottom: 1px solid rgba(0,0,0,.35); border-radius: 6px 6px 0 0;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.25);
-  color: #fff;
-}
-main section[data-tab] > .bar::before {
-  content: ""; width: 11px; height: 11px; flex: none; align-self: center;
-  background: radial-gradient(circle at 35% 30%, #ffd59a, var(--orange) 55%, #b9650c);
-  border-radius: 50%; box-shadow: 0 0 6px rgba(237,149,44,.8), inset 0 -1px 1px rgba(0,0,0,.3);
-}
-main section[data-tab] > .bar h2 { font-size: 24px; text-shadow: 0 1px 0 rgba(0,0,0,.35); }
-main section[data-tab] > .bar .note { color: #dbe8d2; font-family: Tahoma, Verdana, sans-serif; font-size: 12px; }
-main section[data-tab] > .bar .nav button { color: #fff; border-radius: 4px; }
-main section[data-tab] > .bar .nav button:hover { background: rgba(255,255,255,.16); box-shadow: inset 0 1px 0 rgba(255,255,255,.3); }
+main { max-width: none; padding: 4px 24px 30px; }
+section { padding-top: 22px; }
+.bar { margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px dotted var(--frame); align-items: center; }
+.bar h2 { font: bold 20px/1.2 "Trebuchet MS", Verdana, sans-serif; color: var(--h-ink); display: flex; align-items: center; gap: 9px; }
+.bar h2::before { content: ""; width: 9px; height: 9px; background: var(--orange); border: 1px solid #a85c0d; box-shadow: inset 0 1px 0 rgba(255,255,255,.6); flex: none; }
+.bar .note { font-size: 11px; }
+.nav button { font: bold 12px Verdana, Tahoma, sans-serif; }
 
-.btn, .seg, .sel, .period input, .picker .ph button { border-radius: 4px; }
-.btn {
-  background: linear-gradient(180deg, var(--y2k-btn1), var(--y2k-btn2));
-  border: 1px solid var(--y2k-btn-edge);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 1px 1px rgba(0,0,0,.08);
+.btn, .nav button, .picker .ph button {
+  font-family: Verdana, Tahoma, sans-serif; font-size: 12px; font-weight: bold; border-radius: 3px;
+  background: linear-gradient(180deg, var(--btn1), var(--btn2)); border: 1px solid var(--btn-edge);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.7); color: var(--ink);
 }
-.btn:hover { background: linear-gradient(180deg, var(--y2k-btn1), var(--y2k-btn1)); border-color: var(--green); }
-.btn:active { box-shadow: inset 0 2px 4px rgba(0,0,0,.18); }
+.btn:hover, .nav button:hover { border-color: var(--green); background: linear-gradient(180deg, var(--btn1), var(--btn1)); }
+.btn:active, .nav button:active { box-shadow: inset 0 2px 3px rgba(0,0,0,.2); }
 .btn.primary {
-  color: #fff; border: 1px solid #b4630f; text-shadow: 0 -1px 0 rgba(0,0,0,.3);
-  background: linear-gradient(180deg, #ffc277 0%, #f4a043 49%, #e8861c 51%, #f19a35 100%);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 2px 6px rgba(237,149,44,.35);
+  color: #fff; border: 1px solid #a95a0a; text-shadow: 0 -1px 0 rgba(0,0,0,.35);
+  background: linear-gradient(180deg, #ffc277 0%, #f4a043 49%, #e5821a 51%, #f19a35 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.55);
 }
-.btn.primary:hover { background: linear-gradient(180deg, #ffd093 0%, #f7ab55 49%, #ee9128 51%, #f5a644 100%); border-color: #b4630f; }
-.chip { border-radius: 4px; }
-.chip[aria-pressed="true"] {
-  background: linear-gradient(180deg, #6f9a5b, #426334); color: #fff; border-color: #2f4a24;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 1px 2px rgba(0,0,0,.2);
+.btn.primary:hover { border-color: #a95a0a; background: linear-gradient(180deg, #ffd093 0%, #f7ab55 49%, #ee9128 51%, #f5a644 100%); }
+.chip, .ver { font-family: Verdana, Tahoma, sans-serif; font-size: 12px; border-radius: 3px; }
+.chip[aria-pressed="true"], .ver[aria-pressed="true"] {
+  background: linear-gradient(180deg, var(--tabA1), var(--tabA2)); color: #fff; border-color: var(--tabA2);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.3);
 }
-.seg { background: linear-gradient(180deg, var(--y2k-btn2), var(--y2k-btn1)); box-shadow: inset 0 1px 2px rgba(0,0,0,.08); }
-.seg .chip[aria-pressed="true"] { background: linear-gradient(180deg, var(--y2k-btn1), var(--y2k-btn2)); color: var(--ink); border-color: var(--y2k-btn-edge); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
-.kpis div { padding: 10px 14px; border: 1px solid var(--y2k-edge); border-radius: 5px; background: linear-gradient(180deg, var(--y2k-panel), var(--head-bg)); box-shadow: inset 0 1px 0 rgba(255,255,255,.6); }
-.kpis small { font-family: Tahoma, Verdana, sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
-.day { border-radius: 3px; box-shadow: inset 0 1px 0 rgba(255,255,255,.35), inset 0 -1px 0 rgba(0,0,0,.08); }
-.picker { border-radius: 6px; box-shadow: 0 12px 30px rgba(0,0,0,.25); }
+.seg { border-radius: 3px; border-color: var(--btn-edge); background: var(--page2); }
+.seg .chip[aria-pressed="true"] { background: linear-gradient(180deg, var(--btn1), var(--btn2)); color: var(--ink); border-color: var(--btn-edge); }
+.kpis div { padding: 8px 12px; border: 1px solid var(--btn-edge); background: linear-gradient(180deg, var(--paper), var(--page2)); }
+.kpis small { font-size: 10px; text-transform: uppercase; letter-spacing: .05em; }
+.kpis b { font-family: "Trebuchet MS", Verdana, sans-serif; }
+.grid .h, .grid .s, table.sum th, table.acc th { font-family: Verdana, Tahoma, sans-serif; }
+.period input, .sel { font-family: Verdana, Tahoma, sans-serif; font-size: 13px; }
+.picker { border-radius: 4px; box-shadow: 4px 4px 0 rgba(0,0,0,.15); }
 
-footer { align-items: center; }
-.badges { display: flex; gap: 6px; flex-wrap: wrap; }
+footer {
+  max-width: none; margin: 0; padding: 14px 24px 16px; display: flex; flex-direction: column; align-items: center; gap: 10px;
+  background: linear-gradient(180deg, var(--foot1), var(--foot2)); border-top: 1px solid var(--frame);
+  font: 11px/1.6 Verdana, Tahoma, sans-serif; color: var(--muted); text-align: center;
+}
+footer p { margin: 0; }
+footer a { color: var(--link); }
+.badges { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
 .b88 {
-  display: inline-flex; align-items: stretch; height: 31px; min-width: 88px; font: 700 10px/1 Tahoma, Verdana, sans-serif;
-  border: 1px solid #2c4622; text-decoration: none; color: #fff; letter-spacing: .02em; overflow: hidden;
+  display: inline-flex; align-items: stretch; height: 31px; min-width: 88px; font: bold 10px/1 Tahoma, Verdana, sans-serif;
+  border: 1px solid #2c4622; text-decoration: none; color: #fff; overflow: hidden;
   background: linear-gradient(180deg, #7aa865, #3a5c2d); box-shadow: inset 0 1px 0 rgba(255,255,255,.35);
 }
-.b88 b { display: flex; align-items: center; justify-content: center; padding: 0 6px; background: linear-gradient(180deg, #ffc277, #e8861c); color: #3a1d00; font-size: 12px; }
+.b88 b { display: flex; align-items: center; padding: 0 6px; background: linear-gradient(180deg, #ffc277, #e8861c); color: #3a1d00; font-size: 12px; }
 .b88 span { display: flex; align-items: center; padding: 0 7px; text-shadow: 0 1px 0 rgba(0,0,0,.4); }
 .b88.alt { background: linear-gradient(180deg, #5a5f6a, #23262c); border-color: #111; }
 .b88.alt b { background: linear-gradient(180deg, #b7e39b, #5d894a); color: #102008; }
+
+@media (max-width: 1060px) { .shell { margin: 0 auto; border-left: 0; border-right: 0; box-shadow: none; } }
 @media (max-width: 640px) {
-  main section[data-tab] > :not(.bar) { margin-left: 12px; margin-right: 12px; }
-  main section[data-tab] > .bar { padding: 10px 12px; }
-  main section[data-tab] > .bar h2 { font-size: 20px; }
-  .kpis div { padding: 8px 10px; }
+  .top { gap: 10px; padding: 10px 12px; flex-wrap: wrap; }
+  .brand img { height: 34px; }
+  .brand-text b { font-size: 19px; }
+  .brand-text small { display: none; }
+  .top .meta { display: none; }
+  .theme { margin-left: auto; }
+  .tabs { padding: 10px 8px 0; }
+  .tabs a { padding: 7px 13px 6px; }
+  main { padding: 4px 12px 24px; }
+  .bar h2 { font-size: 18px; }
 }
 </style>
 </head>
 <body>
+<div class="shell">
 <header class="top">
-  <button class="burger" id="burger" aria-label="Меню" aria-controls="side" aria-expanded="true"><span></span><span></span><span></span></button>
   <a class="brand" href="#grafik" aria-label="Графік"><img src="assets/logo-mark.png" alt=""></a>
+  <div class="brand-text">
+    <b>Графік відключень</b>
+    <small>Львів та область · погодинні й аварійні відключення</small>
+  </div>
   <div class="meta" id="meta"></div>
   <button class="theme" id="themeBtn" type="button"></button>
 </header>
-
-<aside class="side" id="side">
-  <div class="side-label">Розділи</div>
-  <nav class="tabs" id="tabs" aria-label="Розділи">
-    <a href="#grafik" data-tab="grafik"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18M8 4v16"/></svg>Графік</a>
-    <a href="#kalendar" data-tab="kalendar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Календар</a>
-    <a href="#pidsumok" data-tab="pidsumok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Підсумок</a>
-    <a href="#avariini" data-tab="avariini"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17v.5"/></svg>Аварійні</a>
-  </nav>
-  <div class="side-foot"><small>Канал</small><a href="https://t.me/lvivpoweroutage">t.me/lvivpoweroutage</a></div>
-</aside>
-<div class="scrim" id="scrim"></div>
-
-<div class="shell">
+<div class="ticker" aria-hidden="true"><div class="ticker-in"><span id="ticker"></span><span id="ticker2"></span></div></div>
+<nav class="tabs" id="tabs" aria-label="Розділи">
+  <a href="#grafik" data-tab="grafik">Графік</a>
+  <a href="#kalendar" data-tab="kalendar">Календар</a>
+  <a href="#pidsumok" data-tab="pidsumok">Підсумок</a>
+  <a href="#avariini" data-tab="avariini">Аварійні</a>
+</nav>
 
 <main>
   <section id="daySec" data-tab="grafik">
@@ -510,12 +530,13 @@ footer { align-items: center; }
 </main>
 
 <footer>
-  <span>Дані: графіки й аварійні відключення Львівобленерго, зібрані ботом</span>
-  <span class="badges">
+  <div class="badges">
     <a class="b88" href="https://t.me/lvivpoweroutage"><b>TG</b><span>lvivpoweroutage</span></a>
     <a class="b88" href="https://t.me/lvivsosoutage"><b>SOS</b><span>аварійні</span></a>
     <span class="b88 alt"><b>⚡</b><span>Без реклами</span></span>
-  </span>
+  </div>
+  <p>Дані: графіки й аварійні відключення Львівобленерго, зібрані ботом.<br>
+  Найкраще переглядати при 1024×768 і вище · © 2026 LOE Pulse</p>
 </footer>
 </div>
 
@@ -1242,20 +1263,14 @@ function showTab() {
   closePicker();
   window.scrollTo(0, 0);
 }
-const narrow = matchMedia("(max-width: 900px)");
-const burger = document.getElementById("burger");
-function sideOpen() { return narrow.matches ? document.body.classList.contains("side-open") : !document.body.classList.contains("side-off"); }
-function syncBurger() { burger.setAttribute("aria-expanded", String(sideOpen())); }
-burger.onclick = () => {
-  if (narrow.matches) document.body.classList.toggle("side-open");
-  else { document.body.classList.toggle("side-off"); store.set("loe-side", document.body.classList.contains("side-off") ? "off" : "on"); }
-  syncBurger();
-};
-document.getElementById("scrim").onclick = () => { document.body.classList.remove("side-open"); syncBurger(); };
-document.querySelectorAll("#tabs a, .brand").forEach(a => a.addEventListener("click", () => { document.body.classList.remove("side-open"); syncBurger(); }));
-narrow.addEventListener("change", syncBurger);
-if (store.get("loe-side", "on") === "off") document.body.classList.add("side-off");
-syncBurger();
+function syncTicker() {
+  const m = document.getElementById("meta").textContent.trim();
+  const t = `⚡ ${m ? "Графік " + m : "Графік відключень Львова"}   ★   Новини й зміни графіка: t.me/lvivpoweroutage   ★   Аварійні відключення: t.me/lvivsosoutage   ★   Обери свою групу в календарі   ★   `;
+  document.getElementById("ticker").textContent = t;
+  document.getElementById("ticker2").textContent = t;
+}
+new MutationObserver(syncTicker).observe(document.getElementById("meta"), { childList: true, subtree: true, characterData: true });
+syncTicker();
 const THEMES = [
   ["auto", '<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>', "Тема: як у системі"],
   ["dark", '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>', "Тема: темна"],
