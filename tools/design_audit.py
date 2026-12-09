@@ -18,7 +18,8 @@ JS = r"""
       const cs = getComputedStyle(e);
       if (cs.backgroundImage && cs.backgroundImage !== "none") {
         const cols = cs.backgroundImage.match(/rgba?\([^)]+\)/g);
-        if (cols) return cols.map(parse);
+        const solid = cols ? cols.map(parse).filter(c => c.length < 4 || c[3] > .5) : [];
+        if (solid.length) return solid;
       }
       const c = parse(cs.backgroundColor);
       if (c && (c.length < 4 || c[3] > .5)) return [c];
