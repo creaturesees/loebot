@@ -13,6 +13,7 @@ from PIL import Image
 BASE = "https://api.loe.lviv.ua"
 TG_CHANNEL = os.environ.get("LOE_TG_CHANNEL", "lvivoblenergo")
 TG_POSTS = 5
+VERSION = 2
 STATE = "last_images.json"
 GROUPS = [f"{a}.{b}" for a in range(1, 7) for b in (1, 2)]
 RE_LABEL = re.compile(r"^\s*([1-6])[.,]\s?([12])\s*$")
@@ -102,9 +103,15 @@ def read_image(data):
     w, h = im.size
     head = ocr(im.crop((0, 0, w, int(h * 0.12))))
     foot = ocr(im.crop((0, int(h * 0.88), w, h)))
-    groups = {}
-    groups.update(parse_column(ocr(im.crop((0, int(h * 0.07), w // 2, int(h * 0.93)))), "1"))
-    groups.update(parse_column(ocr(im.crop((w // 2, int(h * 0.07), w, int(h * 0.93)))), "2"))
+    left, right = ocr(im.crop((0, 0, w // 2, h))), ocr(im.crop((w // 2, 0, w, h)))
+    try:
+        groups = {}
+        groups.update(parse_column(left, "1"))
+        groups.update(parse_column(right, "2"))
+    except ValueError:
+        print("OCR текст зліва:", " | ".join(x for x in left.splitlines() if x.strip())[:700])
+        print("OCR текст справа:", " | ".join(x for x in right.splitlines() if x.strip())[:700])
+        raise
     if sorted(groups) != sorted(GROUPS):
         raise ValueError(f"розпізнано груп {len(groups)} з 12")
     d = RE_DATE.search(head)
@@ -176,7 +183,7 @@ def new_image_schedules(items, headers):
             print(f"OCR: не завантажено {url}: {e}")
             continue
         h = hashlib.sha256(r.content).hexdigest()
-        if h in st:
+        if h in st and st[h].get("v") == VERSION:
             continue
         changed = True
         if not ensure_tesseract():
@@ -184,11 +191,11 @@ def new_image_schedules(items, headers):
             return found
         try:
             s = read_image(r.content)
-            st[h] = {"url": url[:200], "date": s["date"], "updated": s["updated"]}
+            st[h] = {"url": url[:200], "date": s["date"], "updated": s["updated"], "v": VERSION}
             print(f"OCR: {url} → {s['date']} станом на {s['updated']}")
             found.append(s)
         except Exception as e:
-            st[h] = {"url": url[:200], "error": str(e)[:200]}
+            st[h] = {"url": url[:200], "error": str(e)[:200], "v": VERSION}
             print(f"OCR: {url} не розпізнано: {e}")
     if changed:
         save_state(st)
