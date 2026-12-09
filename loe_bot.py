@@ -76,20 +76,26 @@ def parse_schedule(raw_html):
     }
 
 
-def fetch_schedules():
-    r = requests.get(API_URL, params={"_": int(datetime.now(timezone.utc).timestamp())},
+ITEM_URL = "https://api.loe.lviv.ua/api/menu_items/{}"
+ITEM_IDS = ["238", "256"]
+
+
+def api_get(url, label):
+    r = requests.get(url, params={"_": int(datetime.now(timezone.utc).timestamp())},
                      headers=HEADERS, timeout=60)
     r.raise_for_status()
-    print(f"API: age={r.headers.get('Age', '-')} cache={r.headers.get('cf-cache-status', '-')}")
-    data = r.json()
+    print(f"API {label}: age={r.headers.get('Age', '-')} cache={r.headers.get('cf-cache-status', '-')}")
+    return r.json()
 
+
+def menu_items():
+    data = api_get(API_URL, "menus")
     if isinstance(data, dict):
         menus = data.get("hydra:member") or data.get("member") or [data]
     elif isinstance(data, list):
         menus = data
     else:
         menus = []
-
     items = []
     for menu in menus:
         if not isinstance(menu, dict):
@@ -98,21 +104,52 @@ def fetch_schedules():
             items.extend(menu.get("menuItems") or [])
         else:
             items.append(menu)
+    return items
 
-    result = []
+
+def single_items():
+    items = []
+    for item_id in ITEM_IDS:
+        try:
+            items.append(api_get(ITEM_URL.format(item_id), f"item {item_id}"))
+        except Exception as e:
+            print(f"API item {item_id}: {e}")
+    return items
+
+
+def updated_key(s):
+    try:
+        return datetime.strptime(s.get("updated", ""), "%H:%M %d.%m.%Y")
+    except ValueError:
+        return datetime.min
+
+
+def fetch_schedules():
+    items = single_items()
+    try:
+        items += menu_items()
+    except Exception as e:
+        if not items:
+            raise
+        print(f"API menus: {e}")
+
+    by_date, texts = {}, []
     for item in items:
-        if not isinstance(item, dict):
-            continue
-        if item.get("children"):
+        if not isinstance(item, dict) or item.get("children"):
             continue
         raw = item.get("rawHtml") or ""
         if raw:
             s = parse_schedule(raw)
             if s:
-                result.append({"kind": "schedule", **s})
+                s = {"kind": "schedule", **s}
+                old = by_date.get(s["date"])
+                if old is None or updated_key(s) > updated_key(old):
+                    by_date[s["date"]] = s
         elif (item.get("description") or "").strip():
-            result.append({"kind": "text", "text": item["description"].strip()})
-    return result
+            t = {"kind": "text", "text": item["description"].strip()}
+            if t not in texts:
+                texts.append(t)
+    return [by_date[d] for d in sorted(by_date, key=lambda d: datetime.strptime(d, "%d.%m.%Y"))] + texts
 
 
 def to_minutes(t):
