@@ -17,6 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main  # найсвіжіший стан, а не той, що був у момент виклику (інакше повтор у черзі шле дубль)
 
       - uses: actions/setup-python@v5
         with:
