@@ -347,12 +347,6 @@ body {
 .top .meta { margin-left: auto; font: 12px "Fira Sans", sans-serif; color: #ffffff; text-align: right; text-shadow: 0 1px 0 rgba(0,0,0,.35); display: block; }
 .theme { width: 30px; height: 30px; border: 1px solid rgba(0,0,0,.35); border-radius: 4px; background: linear-gradient(180deg, rgba(255,255,255,.35), rgba(255,255,255,.08)); box-shadow: inset 0 1px 0 rgba(255,255,255,.5); }
 .theme svg { width: 16px; height: 16px; }
-.ticker { overflow: hidden; white-space: nowrap; background: #1d2a18; border-bottom: 1px solid #000; color: #ffd27a; font: bold 12px/22px "Fira Sans", sans-serif; }
-.ticker-in { display: inline-block; animation: ticker 60s linear infinite; padding-left: 100%; }
-.ticker:hover .ticker-in { animation-play-state: paused; }
-.ticker-in span { padding-right: 40px; }
-@keyframes ticker { to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) { .ticker-in { animation: none; padding-left: 12px; } .ticker-in span + span { display: none; } }
 
 .tabs {
   display: flex; flex-direction: row; gap: 3px; height: auto; padding: 12px 14px 0;
@@ -678,6 +672,12 @@ table.sum tr.mine td { background: linear-gradient(180deg, rgba(244,160,67,.16),
 footer { border-radius: 0 0 11px 11px; }
 .lcd { border-radius: 7px; }
 @media (max-width: 1060px) { .shell, .top, footer { border-radius: 0; } }
+
+.posts { display: flex; gap: 4px 12px; flex-wrap: wrap; justify-content: flex-end; }
+.posts[hidden] { display: none; }
+.post-it { font: 12px/1 "Fira Sans", sans-serif; color: #b9d6a4; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.post-it b { font-weight: 600; color: #e6f2de; }
+@media (max-width: 640px) { .posts { justify-content: flex-start; } }
 </style>
 </head>
 <body>
@@ -691,11 +691,11 @@ footer { border-radius: 0 0 11px 11px; }
   <a class="lcd" id="lcd" href="#bot" title="Налаштування бота">
     <span class="leds" id="leds"></span>
     <span class="meta" id="meta"></span>
+    <span class="posts" id="posts"></span>
   </a>
   <a class="logout" id="logout" href="/cdn-cgi/access/logout" hidden>Вийти</a>
   <button class="theme" id="themeBtn" type="button"></button>
 </header>
-<div class="ticker" title="Статус бота"><div class="ticker-in"><span id="ticker"></span><span id="ticker2"></span></div></div>
 <nav class="tabs" id="tabs" aria-label="Розділи">
   <a href="#grafik" data-tab="grafik">Графік</a>
   <a href="#kalendar" data-tab="kalendar">Календар</a>
@@ -1602,33 +1602,29 @@ botCall({}).then(d => {
   if (d && d.state) { ledLive = true; renderLeds(d.state); if (d.me) document.getElementById("logout").hidden = false; }
 });
 const STATUS = { gpv: null, acc: null };
-const TARGETS = { both: "канал + бот", channel: "канал", bot: "лише бот", off: "вимкнено" };
-const DMODES = { ping: "з пінгом", noping: "без пінгу", off: "вимкнено" };
 function hm(iso) {
   const d = new Date(iso); if (isNaN(d)) return "?";
   const o = {}; for (const x of new Intl.DateTimeFormat("uk-UA", { timeZone: "Europe/Kyiv", hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit", hourCycle: "h23" }).formatToParts(d)) o[x.type] = x.value;
   return `${o.hour}:${o.minute} ${o.day}.${o.month}`;
 }
-function syncTicker() {
-  const parts = [];
-  const m = document.getElementById("meta").textContent.trim();
-  if (m) parts.push("Графік LOE " + m);
+function renderPosts() {
+  const box = document.getElementById("posts"); box.textContent = "";
+  const add = (label, text, title) => {
+    const it = document.createElement("span"); it.className = "post-it"; if (title) it.title = title;
+    const b = document.createElement("b"); b.textContent = label; it.append(b, document.createTextNode(" " + text)); box.append(it);
+  };
   const g = STATUS.gpv;
   if (g) {
     const where = [g.sent.channel && "канал", g.sent.bot && "бот", g.sent.discord && "Discord"].filter(Boolean).join(", ") || "нікуди";
-    parts.push(`Останній пост ГПВ: ${hm(g.at)}${g.date ? " (на " + g.date + ")" : ""} → ${where}${g.quiet ? ", тихо" : ""}`);
-    parts.push(`Налаштування на той момент: ГПВ — ${TARGETS[g.target] || g.target}, Discord — ${DMODES[g.discord_mode] || g.discord_mode}`);
-  } else parts.push("Останній пост ГПВ: ще немає даних");
+    add("Пост ГПВ", `${hm(g.at)} → ${where}`, `Графік${g.date ? " на " + g.date : ""}${g.quiet ? ", надіслано тихо" : ""}`);
+  }
   const a = STATUS.acc;
-  if (a) parts.push(`@lvivsosoutage: останній пост ${hm(a.at)}, записів ${a.count}`);
-  const t = "⚡ " + parts.join("   ★   ") + "   ★   ";
-  document.getElementById("ticker").textContent = t;
-  document.getElementById("ticker2").textContent = t;
+  if (a) add("Пост SOS", `${hm(a.at)} · ${a.count} зап.`, "Останній пост у @lvivsosoutage");
+  box.hidden = !box.childElementCount;
 }
-new MutationObserver(syncTicker).observe(document.getElementById("meta"), { childList: true, subtree: true, characterData: true });
 for (const [k, f] of [["gpv", "status.json"], ["acc", "acc_status.json"]])
-  fetch(f + "?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(j => { STATUS[k] = j; syncTicker(); if (k === "gpv" && j && !ledLive) renderLeds({ gpv: j.target, discord: j.discord_mode }); }).catch(() => {});
-syncTicker();
+  fetch(f + "?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(j => { STATUS[k] = j; renderPosts(); if (k === "gpv" && j && !ledLive) renderLeds({ gpv: j.target, discord: j.discord_mode }); }).catch(() => {});
+renderPosts();
 const THEMES = [
   ["auto", '<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>', "Тема: як у системі"],
   ["dark", '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>', "Тема: темна"],
