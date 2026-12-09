@@ -1,0 +1,176 @@
+import hashlib
+import io
+import json
+import os
+import re
+import shutil
+import subprocess
+import tempfile
+
+import requests
+from PIL import Image
+
+BASE = "https://api.loe.lviv.ua"
+STATE = "last_images.json"
+GROUPS = [f"{a}.{b}" for a in range(1, 7) for b in (1, 2)]
+RE_LABEL = re.compile(r"^\s*([1-6])[.,]\s?([12])\s*$")
+RE_IV = re.compile(r"з\s*(\d{1,2}[:.]\d{2})\s*по\s*(\d{1,2}[:.]\d{2})")
+RE_DATE = re.compile(r"(\d{2})[.,](\d{2})[.,](20\d{2})")
+RE_UPD = re.compile(r"станом\s+на\s+(\d{1,2}[:.]\d{2})\s+(\d{2})[.,](\d{2})[.,](20\d{2})")
+
+
+def ensure_tesseract():
+    if shutil.which("tesseract") and "ukr" in langs():
+        return True
+    if not shutil.which("apt-get"):
+        return False
+    print("OCR: встановлюю tesseract")
+    sudo = ["sudo"] if shutil.which("sudo") and os.geteuid() != 0 else []
+    cmd = sudo + ["apt-get", "install", "-y", "-qq", "tesseract-ocr", "tesseract-ocr-ukr"]
+    if subprocess.run(cmd, capture_output=True).returncode != 0:
+        subprocess.run(sudo + ["apt-get", "update", "-qq"], capture_output=True)
+        subprocess.run(cmd, capture_output=True)
+    return bool(shutil.which("tesseract")) and "ukr" in langs()
+
+
+def langs():
+    try:
+        args = ["tesseract", "--list-langs"]
+        if os.environ.get("TESSDATA_DIR"):
+            args += ["--tessdata-dir", os.environ["TESSDATA_DIR"]]
+        out = subprocess.run(args, capture_output=True, text=True).stdout
+        return out.split()
+    except OSError:
+        return []
+
+
+def ocr(img, psm=6):
+    with tempfile.NamedTemporaryFile(suffix=".png", delete=False) as f:
+        img.save(f.name)
+        path = f.name
+    try:
+        args = ["tesseract", path, "-", "-l", "ukr", "--psm", str(psm)]
+        if os.environ.get("TESSDATA_DIR"):
+            args += ["--tessdata-dir", os.environ["TESSDATA_DIR"]]
+        return subprocess.run(args, capture_output=True, text=True, timeout=60).stdout
+    finally:
+        os.unlink(path)
+
+
+def norm_time(t):
+    h, m = re.split(r"[:.]", t)
+    h, m = int(h), int(m)
+    if not (0 <= h <= 24 and m in (0, 30) and (h < 24 or m == 0)):
+        raise ValueError(t)
+    return f"{h:02d}:{m:02d}"
+
+
+def parse_column(text, side):
+    groups, cur, off = {}, None, set()
+    for line in text.splitlines():
+        lab = RE_LABEL.match(line)
+        if lab:
+            cur = f"{lab.group(1)}.{lab.group(2)}"
+            if lab.group(2) != side or cur in groups:
+                raise ValueError(f"неочікувана група {cur}")
+            groups[cur] = []
+            continue
+        if cur is None:
+            continue
+        if "немає" in line:
+            off.add(cur)
+        for a, b in RE_IV.findall(line):
+            a, b = norm_time(a), norm_time(b)
+            if a >= b and b != "24:00":
+                raise ValueError(f"{cur}: {a}–{b}")
+            groups[cur].append([a, b])
+    for g in groups:
+        if (g in off) != bool(groups[g]):
+            raise ValueError(f"{g}: не збігається «немає» і години")
+    return groups
+
+
+def read_image(data):
+    im = Image.open(io.BytesIO(data)).convert("L")
+    w, h = im.size
+    if w > h:
+        raise ValueError("горизонтальна картинка, очікую мобільну")
+    scale = 2 if w < 1500 else 1
+    im = im.resize((w * scale, h * scale), Image.LANCZOS).point(lambda v: 255 if v > 150 else 0)
+    w, h = im.size
+    head = ocr(im.crop((0, 0, w, int(h * 0.12))))
+    foot = ocr(im.crop((0, int(h * 0.88), w, h)))
+    groups = {}
+    groups.update(parse_column(ocr(im.crop((0, int(h * 0.07), w // 2, int(h * 0.93)))), "1"))
+    groups.update(parse_column(ocr(im.crop((w // 2, int(h * 0.07), w, int(h * 0.93)))), "2"))
+    if sorted(groups) != sorted(GROUPS):
+        raise ValueError(f"розпізнано груп {len(groups)} з 12")
+    d = RE_DATE.search(head)
+    u = RE_UPD.search(foot.replace("\n", " "))
+    if not d or not u:
+        raise ValueError("не знайдено дату або «станом на»")
+    date = f"{d.group(1)}.{d.group(2)}.{d.group(3)}"
+    uh, um = map(int, re.split(r"[:.]", u.group(1)))
+    if not (0 <= uh < 24 and 0 <= um < 60):
+        raise ValueError("неправильний час «станом на»")
+    updated = f"{uh:02d}:{um:02d} {u.group(2)}.{u.group(3)}.{u.group(4)}"
+    return {"kind": "schedule", "date": date, "updated": updated,
+            "groups": {g: groups[g] for g in GROUPS}, "source": "image"}
+
+
+def image_urls(items):
+    urls = []
+    for it in items:
+        if not isinstance(it, dict) or it.get("children"):
+            continue
+        for key in ("slug", "imageUrl"):
+            v = (it.get(key) or "").strip()
+            if v and re.search(r"\.(png|jpe?g|webp)(\?|$)", v, re.I):
+                url = v if v.startswith("http") else BASE + "/" + v.lstrip("/")
+                if url not in urls:
+                    urls.append(url)
+    return urls
+
+
+def load_state():
+    try:
+        with open(STATE, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+def save_state(st):
+    keep = dict(list(st.items())[-30:])
+    with open(STATE, "w", encoding="utf-8") as f:
+        json.dump(keep, f, ensure_ascii=False, indent=1)
+
+
+def new_image_schedules(items, headers):
+    st = load_state()
+    found, changed = [], False
+    for url in image_urls(items):
+        try:
+            r = requests.get(url, headers=headers, timeout=60)
+            r.raise_for_status()
+        except Exception as e:
+            print(f"OCR: не завантажено {url}: {e}")
+            continue
+        h = hashlib.sha256(r.content).hexdigest()
+        if h in st:
+            continue
+        changed = True
+        if not ensure_tesseract():
+            print("OCR: tesseract недоступний")
+            return found
+        try:
+            s = read_image(r.content)
+            st[h] = {"url": url, "date": s["date"], "updated": s["updated"]}
+            print(f"OCR: {url} → {s['date']} станом на {s['updated']}")
+            found.append(s)
+        except Exception as e:
+            st[h] = {"url": url, "error": str(e)[:200]}
+            print(f"OCR: {url} не розпізнано: {e}")
+    if changed:
+        save_state(st)
+    return found

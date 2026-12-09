@@ -113,7 +113,7 @@ def single_items():
         try:
             it = api_get(ITEM_URL.format(item_id), f"item {item_id}")
             m = RE_UPDATED.search(html.unescape(re.sub(r"<[^>]+>", " ", it.get("rawHtml") or "")))
-            print(f"  {it.get('name')}: текст станом на {m.group(1) if m else '—'}, картинка {it.get('imageUrl') or '—'}")
+            print(f"  {it.get('name')}: текст станом на {m.group(1) if m else '—'}, картинка {it.get('slug') or it.get('imageUrl') or '—'}")
             items.append(it)
         except Exception as e:
             print(f"API item {item_id}: {e}")
@@ -127,8 +127,12 @@ def updated_key(s):
         return datetime.min
 
 
+LAST_ITEMS = []
+
+
 def fetch_schedules():
     items = single_items()
+    LAST_ITEMS[:] = items
     try:
         items += menu_items()
     except Exception as e:
@@ -503,6 +507,8 @@ def run_once():
     if prev_changed:
         save_prev(prev)
 
+    sent = check_images(schedules, prev) or sent
+
     if not schedules:
         print("Графіків у відповіді API не знайдено")
     elif set(current) != seen:
@@ -511,6 +517,32 @@ def run_once():
     else:
         print("Змін немає")
     return sent or prev_changed
+
+
+def check_images(schedules, prev):
+    try:
+        import loe_ocr
+        found = loe_ocr.new_image_schedules(LAST_ITEMS, HEADERS)
+    except Exception as e:
+        print("OCR: помилка", e)
+        return False
+    text = {s["date"]: s for s in schedules if s["kind"] == "schedule"}
+    sent = False
+    for s in found:
+        t = text.get(s["date"])
+        if t and (updated_key(t) >= updated_key(s) or t["groups"] == s["groups"]):
+            print(f"OCR: текст на сайті вже актуальний для {s['date']}")
+            continue
+        chat_ids = [c.strip() for c in CHAT_ID.split(",") if c.strip()]
+        if not (BOT_TOKEN and chat_ids):
+            continue
+        old = prev.get(s["date"])
+        note = TelegramFmt.bold("🖼 Розпізнано з картинки Львівобленерго") + "\n" + TelegramFmt.italic(
+            "Текст на сайті ще не оновлено, перевір перед тим, як ділитися.") + "\n\n"
+        send_telegram(note + format_post(s, TelegramFmt, None), make_image(s, old), chat_ids)
+        print(f"OCR: надіслано попередній графік {s['date']} станом на {s['updated']}")
+        sent = True
+    return sent
 
 
 def main():
