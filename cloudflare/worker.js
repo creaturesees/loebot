@@ -2,6 +2,7 @@ const API = "https://api.loe.lviv.ua/api/menu_items/";
 const ITEM_IDS = ["238", "256"];
 const MENU_API = "https://api.loe.lviv.ua/api/menus?page=1&type=photo-grafic";
 const REPO = "creaturesees/loebot";
+const TG_CHANNEL = "lvivoblenergo";
 const WORKFLOW = "loe.yml";
 
 async function getJson(url) {
@@ -146,13 +147,37 @@ async function rescueStuck(env) {
   }
 }
 
+async function latestChannelPhoto() {
+  const r = await fetch(`https://t.me/s/${TG_CHANNEL}`, { headers: { "User-Agent": "Mozilla/5.0" } });
+  if (!r.ok) throw new Error(`t.me → HTTP ${r.status}`);
+  const html = await r.text();
+  let last = 0;
+  for (const part of html.split('<div class="tgme_widget_message_wrap').slice(1)) {
+    const id = Number((part.match(new RegExp(`data-post="${TG_CHANNEL}/(\\d+)"`)) || [])[1] || 0);
+    if (id && part.includes("tgme_widget_message_photo_wrap")) last = Math.max(last, id);
+  }
+  return last;
+}
+
+async function checkChannel(env) {
+  const last = await latestChannelPhoto();
+  if (!last) return null;
+  const seen = Number(await env.STATE.get("tgpost") || 0);
+  if (last <= seen) return null;
+  if (!seen) { await env.STATE.put("tgpost", String(last)); return null; }
+  console.log(`Новий пост з картинкою в @${TG_CHANNEL}: ${last}`);
+  return last;
+}
+
 async function check(env) {
   await rescueStuck(env).catch(e => console.log("rescue:", e.message));
+  const tgNew = await checkChannel(env).catch(e => { console.log("канал:", e.message); return null; });
   const snap = await snapshot();
   const hash = await sha(snap.text);
   const last = await env.STATE.get("hash");
-  if (hash === last) return { changed: false, ...snap, hash };
+  if (hash === last && !tgNew) return { changed: false, ...snap, hash };
   await dispatch(env);
+  if (tgNew) await env.STATE.put("tgpost", String(tgNew));
   await env.STATE.put("hash", hash);
   await env.STATE.put("triggered", new Date().toISOString());
   return { changed: true, ...snap, hash };

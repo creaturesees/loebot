@@ -11,6 +11,8 @@ import requests
 from PIL import Image
 
 BASE = "https://api.loe.lviv.ua"
+TG_CHANNEL = os.environ.get("LOE_TG_CHANNEL", "lvivoblenergo")
+TG_POSTS = 5
 STATE = "last_images.json"
 GROUPS = [f"{a}.{b}" for a in range(1, 7) for b in (1, 2)]
 RE_LABEL = re.compile(r"^\s*([1-6])[.,]\s?([12])\s*$")
@@ -132,6 +134,23 @@ def image_urls(items):
     return urls
 
 
+def telegram_image_urls():
+    try:
+        r = requests.get(f"https://t.me/s/{TG_CHANNEL}", headers={"User-Agent": "Mozilla/5.0"}, timeout=30)
+        r.raise_for_status()
+    except Exception as e:
+        print(f"OCR: канал @{TG_CHANNEL} недоступний: {e}")
+        return []
+    posts = re.split(r'(?=<div class="tgme_widget_message_wrap)', r.text)
+    urls = []
+    for post in posts[-TG_POSTS:]:
+        for u in re.findall(r"tgme_widget_message_photo_wrap[^>]*background-image:url\('([^']+)'\)", post):
+            if u not in urls:
+                urls.append(u)
+    print(f"OCR: у каналі @{TG_CHANNEL} картинок в останніх постах: {len(urls)}")
+    return urls
+
+
 def load_state():
     try:
         with open(STATE, encoding="utf-8") as f:
@@ -149,7 +168,7 @@ def save_state(st):
 def new_image_schedules(items, headers):
     st = load_state()
     found, changed = [], False
-    for url in image_urls(items):
+    for url in image_urls(items) + telegram_image_urls():
         try:
             r = requests.get(url, headers=headers, timeout=60)
             r.raise_for_status()
@@ -165,11 +184,11 @@ def new_image_schedules(items, headers):
             return found
         try:
             s = read_image(r.content)
-            st[h] = {"url": url, "date": s["date"], "updated": s["updated"]}
+            st[h] = {"url": url[:200], "date": s["date"], "updated": s["updated"]}
             print(f"OCR: {url} → {s['date']} станом на {s['updated']}")
             found.append(s)
         except Exception as e:
-            st[h] = {"url": url, "error": str(e)[:200]}
+            st[h] = {"url": url[:200], "error": str(e)[:200]}
             print(f"OCR: {url} не розпізнано: {e}")
     if changed:
         save_state(st)

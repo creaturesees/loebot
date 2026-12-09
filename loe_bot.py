@@ -528,7 +528,11 @@ def check_images(schedules, prev):
         return False
     text = {s["date"]: s for s in schedules if s["kind"] == "schedule"}
     sent = False
+    now = now_kyiv().replace(tzinfo=None)
     for s in found:
+        if datetime.strptime(s["date"], "%d.%m.%Y").date() < now.date() or (now - updated_key(s)).total_seconds() > 6 * 3600:
+            print(f"OCR: {s['date']} станом на {s['updated']} – застаріле, пропускаю")
+            continue
         t = text.get(s["date"])
         if t and (updated_key(t) >= updated_key(s) or t["groups"] == s["groups"]):
             print(f"OCR: текст на сайті вже актуальний для {s['date']}")
