@@ -505,10 +505,14 @@ footer a { color: var(--link); }
 /* ===== Темна тема: брашований метал ===== */
 :root[data-theme="dark"] {
   background:
-    radial-gradient(ellipse 90% 55% at 50% -10%, rgba(190,210,180,.10), transparent 70%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .03' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-    repeating-linear-gradient(180deg, rgba(255,255,255,.022) 0 1px, rgba(0,0,0,.05) 1px 2px, transparent 2px 4px),
-    linear-gradient(90deg, #191c1a 0%, #262a27 18%, #1b1e1c 36%, #2b2f2c 55%, #1a1d1b 74%, #242825 90%, #191c1a 100%);
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0035 .75' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.1 -.42'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='260'%3E%3Cfilter id='d'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.005 .6' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.2 -.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23d)'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(180deg, rgba(255,255,255,.035) 0 1px, transparent 1px 2px, rgba(0,0,0,.08) 2px 3px, transparent 3px 5px),
+    linear-gradient(100deg, transparent 0%, rgba(255,255,255,.06) 4%, rgba(235,245,230,.22) 9%, rgba(255,255,255,.34) 11.5%, rgba(235,245,230,.16) 14%, rgba(255,255,255,.04) 19%, transparent 26%),
+    linear-gradient(100deg, transparent 74%, rgba(255,255,255,.05) 80%, rgba(235,245,230,.18) 86%, rgba(255,255,255,.28) 88.5%, rgba(235,245,230,.12) 91%, transparent 97%),
+    linear-gradient(100deg, transparent 40%, rgba(255,255,255,.05) 48%, rgba(255,255,255,.09) 50%, rgba(255,255,255,.04) 52%, transparent 60%),
+    radial-gradient(ellipse 70% 45% at 50% -5%, rgba(200,220,190,.10), transparent 70%),
+    linear-gradient(180deg, #2a2e2b 0%, #1d201e 55%, #161917 100%);
   background-attachment: fixed;
 }
 :root[data-theme="dark"] body { background: transparent; }
@@ -564,10 +568,14 @@ footer a { color: var(--link); }
 @media (prefers-color-scheme: dark) {
 :root:not([data-theme="light"]) {
   background:
-    radial-gradient(ellipse 90% 55% at 50% -10%, rgba(190,210,180,.10), transparent 70%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .03' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-    repeating-linear-gradient(180deg, rgba(255,255,255,.022) 0 1px, rgba(0,0,0,.05) 1px 2px, transparent 2px 4px),
-    linear-gradient(90deg, #191c1a 0%, #262a27 18%, #1b1e1c 36%, #2b2f2c 55%, #1a1d1b 74%, #242825 90%, #191c1a 100%);
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0035 .75' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.1 -.42'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='260'%3E%3Cfilter id='d'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.005 .6' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.2 -.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23d)'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(180deg, rgba(255,255,255,.035) 0 1px, transparent 1px 2px, rgba(0,0,0,.08) 2px 3px, transparent 3px 5px),
+    linear-gradient(100deg, transparent 0%, rgba(255,255,255,.06) 4%, rgba(235,245,230,.22) 9%, rgba(255,255,255,.34) 11.5%, rgba(235,245,230,.16) 14%, rgba(255,255,255,.04) 19%, transparent 26%),
+    linear-gradient(100deg, transparent 74%, rgba(255,255,255,.05) 80%, rgba(235,245,230,.18) 86%, rgba(255,255,255,.28) 88.5%, rgba(235,245,230,.12) 91%, transparent 97%),
+    linear-gradient(100deg, transparent 40%, rgba(255,255,255,.05) 48%, rgba(255,255,255,.09) 50%, rgba(255,255,255,.04) 52%, transparent 60%),
+    radial-gradient(ellipse 70% 45% at 50% -5%, rgba(200,220,190,.10), transparent 70%),
+    linear-gradient(180deg, #2a2e2b 0%, #1d201e 55%, #161917 100%);
   background-attachment: fixed;
 }
 :root:not([data-theme="light"]) body { background: transparent; }
@@ -669,6 +677,13 @@ table.sum tr.mine td { background: linear-gradient(180deg, rgba(244,160,67,.16),
 :root:not([data-theme="light"]) table.sum th, :root:not([data-theme="light"]) table.acc th { background: linear-gradient(180deg, #262e23, #1a2018); border-bottom-color: #4f6b43; color: #dfe8d8; }
 :root:not([data-theme="light"]) table.sum tbody tr:nth-child(even) td, :root:not([data-theme="light"]) table.acc tbody tr:nth-child(even) td { background: rgba(255,255,255,.025); }
 }
+
+/* ===== Заокруглена рамка ===== */
+.shell { border-radius: 12px; overflow: clip; }
+.top { border-radius: 11px 11px 0 0; box-shadow: inset 0 2px 0 rgba(255,255,255,.38), inset 0 3px 0 rgba(255,255,255,.08); }
+footer { border-radius: 0 0 11px 11px; }
+.lcd { border-radius: 7px; }
+@media (max-width: 1060px) { .shell, .top, footer { border-radius: 0; } }
 </style>
 </head>
 <body>
