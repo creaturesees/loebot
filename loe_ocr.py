@@ -13,7 +13,7 @@ from PIL import Image
 BASE = "https://api.loe.lviv.ua"
 TG_CHANNEL = os.environ.get("LOE_TG_CHANNEL", "lvivoblenergo")
 TG_POSTS = 5
-VERSION = 6
+VERSION = 7
 VARIANTS = [(2160, 150), (1620, 150), (2160, 130), (2700, 150), (1080, 150), (1620, 130)]
 STATE = "last_images.json"
 GROUPS = [f"{a}.{b}" for a in range(1, 7) for b in (1, 2)]
@@ -69,7 +69,47 @@ def norm_time(t):
     return f"{h:02d}:{m:02d}"
 
 
+RE_LABEL = re.compile(r"^\s*([1-6])\s*[.,]\s*([12])\s*$")
+
+
+def parse_by_labels(text, side):
+    """Картки за підписами груп (1.1, 2.1 …): працює й тоді, коли в групи немає відключень
+    і в її картці немає тексту «Електроенергії немає»."""
+    cards, order = {}, []
+    cur = None
+    for line in text.splitlines():
+        m = RE_LABEL.match(line)
+        if m and m.group(2) == side:
+            cur = f"{m.group(1)}.{side}"
+            if cur in cards:
+                raise ValueError(f"двічі {cur}")
+            cards[cur] = {"off": False, "iv": []}
+            order.append(int(m.group(1)))
+            continue
+        if cur is None:
+            continue
+        if re.search(r"ектро\s?ен|енергі|лектро", line):
+            cards[cur]["off"] = cards[cur]["off"] or "нема" in line
+        for a, b in RE_IV.findall(line):
+            a, b = norm_time(a), norm_time(b)
+            if a >= b and b != "24:00":
+                raise ValueError(f"{a}–{b}")
+            cards[cur]["iv"].append([a, b])
+    if order != [1, 2, 3, 4, 5, 6]:
+        raise ValueError(f"підписи груп {order}")
+    groups = {}
+    for g, c in cards.items():
+        if c["off"] and not c["iv"]:
+            raise ValueError(f"{g}: «немає», але без годин")
+        groups[g] = c["iv"]
+    return groups
+
+
 def parse_column(text, side):
+    try:
+        return parse_by_labels(text, side)
+    except ValueError as e:
+        label_err = e
     cards = []
     for line in text.splitlines():
         if re.search(r"ектро\s?ен|енергі|лектро", line):
@@ -83,7 +123,7 @@ def parse_column(text, side):
                 raise ValueError(f"{a}–{b}")
             cards[-1]["iv"].append([a, b])
     if len(cards) != 6:
-        raise ValueError(f"карток {len(cards)} з 6 (колонка {side}: " + " | ".join(x for x in text.splitlines() if x.strip())[:400] + ")")
+        raise ValueError(f"карток {len(cards)} з 6, за підписами: {label_err} (колонка {side}: " + " | ".join(x for x in text.splitlines() if x.strip())[:400] + ")")
     groups = {}
     for n, c in enumerate(cards, 1):
         g = f"{n}.{side}"
