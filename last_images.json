@@ -96,5 +96,16 @@
   "url": "https://api.loe.lviv.ua/media/6b1a88fc88d7d_GPV.png",
   "error": "горизонтальна картинка, очікую мобільну",
   "v": 6
+ },
+ "3667e9b57ed3c073d16273129439a2e06e13bc5586f10a27a2bbcc400fad8deb": {
+  "url": "https://api.loe.lviv.ua/media/6b1adc9343392_GPV-mobile.png",
+  "date": "10.12.2026",
+  "updated": "19:08 10.12.2026",
+  "v": 6
+ },
+ "2a9cdc7c847a72dcf0483f7c040db8a61660b7e8b32e0cf1c6035b66255fc042": {
+  "url": "https://api.loe.lviv.ua/media/6b1adc93070a3_GPV.png",
+  "error": "горизонтальна картинка, очікую мобільну",
+  "v": 6
  }
 }
