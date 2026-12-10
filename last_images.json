@@ -22,20 +22,21 @@
   "v": 6
  },
  "57e9a90ad87620d32154fa2af6e621b659cb229cca5d10422c1517f4da204ac2": {
-  "url": "https://cdn4.telesco.pe/file/YWcc6lY-G8z8gr9iZPP7F43wzavI67P1oN9EAHS-yxMLL0qaMttuXTFEhxaiXHwdD6Zp2zeHASd9LOe_6wUEMzZis7MIjX0TVHTfjyb50ytfDzQxFGitos67_DX_x2eDM8jgQgYUSiQxDZO0S1qWd-B89-HI-eTz15j_sqMciBr",
-  "error": "мало вдалих прочитань: 2160/150: карток 0 з 6 (колонка 1: ЗМІНИ ВІНА | ПРО ГРАФІКИ | Якщо черга змінил | повідомлення | Нагадування в зас | за 10-20 хв до вимі | ЛЬВІВОБЛЕНЕРГО); 1620/150: карток 0 з ",
-  "v": 6
+  "url": "https://cdn4.telesco.pe/file/s6aYym0vuBS0kv0UWLbGEK3jVeJRGVR7E-7xudBIZaSEMRu_7EhSy1KiBuLxiowyDDu-LiihbYO3XYKvmWbu2jhSlkUm2DPDf_YGE9i33WfC7xJVqLzKv4jnv1mW5vxNlHmRWhsJBDxJrpfjGy0M8ZK1Jus83IDUUumhyFaQqKp",
+  "error": "мало вдалих прочитань: 2160/150: карток 0 з 6, за підписами: підписи груп [] (колонка 1: ЗМІНИ ВІНА | ПРО ГРАФІКИ | Якщо черга змінил | повідомлення | Нагадування в зас | за 10-20 хв до вимі | ЛЬВІВОБ",
+  "v": 7
  },
  "003c6ac00ca20cf13457bcf0850e47cd55a701c6e1112482d1b8ca6c47b26bad": {
-  "url": "https://cdn4.telesco.pe/file/twYDe06AOFoMtxRfmb7nlJ31hlMEpVz5ZMHHN4Xu129i8eULiLbxCxJqI4jWxSNDs3tPd7EUJv2Uj13Uw9jOI0eZg1YQqlDtvRvYmxQJSevPMtPlGnqzl23Ka5zy6RtutUPz6YK4RplgLGBIdodbUlQkEcZyaCpId028B2oaVUZ",
-  "error": "мало вдалих прочитань: 2160/150: карток 5 з 6 (колонка 1: ГРАФІК ПОГОДИН | 09.12 | 1.1 | Електроенергії немає | з 17:30 по 20:00 | 2.1 | 3.1 | Електроенергії немає | з 07:00 по 09:30 | 4.1 | Електроен",
-  "v": 6
+  "url": "https://cdn4.telesco.pe/file/rCLQlwdAmOeuPfNL3x3JqffelhqLTSDK6oTQ2-ESEjeOq4tw5oP2ibp_1XFmJ1aNd8n1J5q6LeLuOD-r4KfAr3AvtaEkT6QtF39KgTHyiELphbsB1jD6EooRt8SGYZFVKTVS8VF1wH8DuQ1ZiWDI7a9Vb_XjrfKBo6d3rsR2aAE",
+  "date": "09.12.2026",
+  "updated": "16:15 09.12.2026",
+  "v": 7
  },
  "81e820caf4eb6c9ea1079453cb1d831298ced601328011ec9f2665f3e2f6b4a7": {
-  "url": "https://cdn4.telesco.pe/file/hP6n3oY8L-S3I0bz2QoWXxHlFtL5Xs9vN-KAexSaK3j_duC-M5Au6OHycUNyrOs334dCYCvu35iTI3h9mU4Kk_pVnLihSiw3G5deYNd1gKgrv1v3p1QLDi6dTEf0VD4eBzXXF5rSvAmZJwsP1UM7bQKgvOicCcJV8xB-CZZvHW-",
+  "url": "https://cdn4.telesco.pe/file/ErJdDv_zGYiq9SDTXoMxD_THWVb7DCf0d_WxTS00fp0SfbUQkv0kUmS-TY7RdRNq2y1Ol5ID8rtV2hvKjenoCEqp69lga8ZYj1GlESYrABKC0f0VzIAPUtyjjETKbzIx55-gOwJrJgZ4bh3en_M6P8y_GRnlNk57LsDQv6_-VYG",
   "date": "09.12.2026",
   "updated": "19:21 09.12.2026",
-  "v": 6
+  "v": 7
  },
  "d80b448c7a9574852d48332b9eb728af672681abdda0216b51b7532e38768e60": {
   "url": "https://api.loe.lviv.ua/media/6b199796a071c_GPV-mobile.png",
@@ -73,7 +74,7 @@
   "url": "https://cdn4.telesco.pe/file/o3IJFpkBNjllqv7CjcYfJjlUZpaSuVeJdQM5uxae0fLtccRH7vpmDLFb8P79RSig5mCEsIeszIA28c_Q2Y-w9y0wrBC8DIcikED6hgST3LDTv0ge6aw2xvFkeqefU2WeSeu0-Y6CQWx6dbMPTIYfIIwfAjQdnBlMohy1k5jJ3Gz",
   "date": "10.12.2026",
   "updated": "21:36 09.12.2026",
-  "v": 6
+  "v": 7
  },
  "68cf3059e44039881b30bc1a5695d07ba00ad5d8fa0f2534e293690786f2ae00": {
   "url": "https://api.loe.lviv.ua/media/6b1a0d92597f5_GPV-mobile.png",
@@ -101,26 +102,28 @@
   "url": "https://api.loe.lviv.ua/media/6b1adc9343392_GPV-mobile.png",
   "date": "10.12.2026",
   "updated": "19:08 10.12.2026",
-  "v": 6
+  "v": 7
  },
  "2a9cdc7c847a72dcf0483f7c040db8a61660b7e8b32e0cf1c6035b66255fc042": {
   "url": "https://api.loe.lviv.ua/media/6b1adc93070a3_GPV.png",
   "error": "горизонтальна картинка, очікую мобільну",
-  "v": 6
+  "v": 7
  },
  "6527ccc36ab291f111f585aee679aa7a2e15f5bc92c0b47085d086ba127b5dd4": {
   "url": "https://api.loe.lviv.ua/media/6b1af346ce5af_GPV-mobile.png",
-  "error": "мало вдалих прочитань: 2160/150: карток 5 з 6 (колонка 1: ГРАФІК ПОГОДИН | 11.12 | 1.1 | 2.1 | Електроенергії немає | з 14:00 по 17:30 | 3.1 | Електроенергії немає | з 14:00 по 17:30 | 4.1 | Електроен",
-  "v": 6
+  "date": "11.12.2026",
+  "updated": "20:45 10.12.2026",
+  "v": 7
  },
  "518506746af4db56d32425e5dd13cd4ca688679cf4e37edf5988261c90f8cf6f": {
   "url": "https://api.loe.lviv.ua/media/6b1af3468ec6a_GPV.png",
   "error": "горизонтальна картинка, очікую мобільну",
-  "v": 6
+  "v": 7
  },
  "cf5b1813cad13650990d652d0eded1f1129851a07787f4c5c64135e68e93de40": {
   "url": "https://cdn4.telesco.pe/file/Zf0BOBKDNROXxAhMRhAAK00qRXmUJDGF_OKYhs53zvqKPPCYgjuvWoS7M8pKLXUpk2BgmDEHeBCpukVBgaL5vlQOLNq4ykwX1NJkKKu29HlLFcopUzEQfcGmHanju3grRFB6heJwY0WpBijHns19NRshbReHB5SJn_YPgvqiozV",
-  "error": "мало вдалих прочитань: 2160/150: карток 5 з 6 (колонка 1: ГРАФІК ПОГОДИН | 11.12 | 1.1 | 2.1 | Електроенергії немає | з 14:00 по 17:30 | 3.1 | Електроенергії немає | з 14:00 по 17:30 | 4.1 | Електроен",
-  "v": 6
+  "date": "11.12.2026",
+  "updated": "20:45 10.12.2026",
+  "v": 7
  }
 }
