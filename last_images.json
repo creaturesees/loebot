@@ -107,5 +107,20 @@
   "url": "https://api.loe.lviv.ua/media/6b1adc93070a3_GPV.png",
   "error": "горизонтальна картинка, очікую мобільну",
   "v": 6
+ },
+ "6527ccc36ab291f111f585aee679aa7a2e15f5bc92c0b47085d086ba127b5dd4": {
+  "url": "https://api.loe.lviv.ua/media/6b1af346ce5af_GPV-mobile.png",
+  "error": "мало вдалих прочитань: 2160/150: карток 5 з 6 (колонка 1: ГРАФІК ПОГОДИН | 11.12 | 1.1 | 2.1 | Електроенергії немає | з 14:00 по 17:30 | 3.1 | Електроенергії немає | з 14:00 по 17:30 | 4.1 | Електроен",
+  "v": 6
+ },
+ "518506746af4db56d32425e5dd13cd4ca688679cf4e37edf5988261c90f8cf6f": {
+  "url": "https://api.loe.lviv.ua/media/6b1af3468ec6a_GPV.png",
+  "error": "горизонтальна картинка, очікую мобільну",
+  "v": 6
+ },
+ "cf5b1813cad13650990d652d0eded1f1129851a07787f4c5c64135e68e93de40": {
+  "url": "https://cdn4.telesco.pe/file/Zf0BOBKDNROXxAhMRhAAK00qRXmUJDGF_OKYhs53zvqKPPCYgjuvWoS7M8pKLXUpk2BgmDEHeBCpukVBgaL5vlQOLNq4ykwX1NJkKKu29HlLFcopUzEQfcGmHanju3grRFB6heJwY0WpBijHns19NRshbReHB5SJn_YPgvqiozV",
+  "error": "мало вдалих прочитань: 2160/150: карток 5 з 6 (колонка 1: ГРАФІК ПОГОДИН | 11.12 | 1.1 | 2.1 | Електроенергії немає | з 14:00 по 17:30 | 3.1 | Електроенергії немає | з 14:00 по 17:30 | 4.1 | Електроен",
+  "v": 6
  }
 }
