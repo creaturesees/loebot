@@ -1,14 +1,4 @@
 {
- "0503cfe542837f33404ed52c8513ec5ef12f7bbb75586154960184c300740359": {
-  "url": "https://api.loe.lviv.ua/media/6b1997964dcf1_GPV.png",
-  "error": "горизонтальна картинка, очікую мобільну",
-  "v": 6
- },
- "e2bec21e3507c596f422d9086ac91dd9aa3c6590b2840fb7d7cb76531f0bbb5b": {
-  "url": "https://api.loe.lviv.ua/media/6b19a3386c5ea_GPV-mobile.png",
-  "error": "мало вдалих прочитань: 2160/150: карток 5 з 6 (колонка 2: НИХ ВІДКЛЮЧЕНЬ | .2026 | 1.2 | Електроенергії немає | з 09:30 по 13:00 | 2.2 | Електроенергії немає | з 08:00 по 09:30 | з 16:30 по 19:00 | 3.",
-  "v": 6
- },
  "bdc6da7777d2095a61d1898c430bac1205eb26c3d64d2f3d34c30c1f239b5181": {
   "url": "https://api.loe.lviv.ua/media/6b19a3382206f_GPV.png",
   "error": "горизонтальна картинка, очікую мобільну",
@@ -163,6 +153,17 @@
   "url": "https://cdn4.telesco.pe/file/ErJdDv_zGYiq9SDTXoMxD_THWVb7DCf0d_WxTS00fp0SfbUQkv0kUmS-TY7RdRNq2y1Ol5ID8rtV2hvKjenoCEqp69lga8ZYj1GlESYrABKC0f0VzIAPUtyjjETKbzIx55-gOwJrJgZ4bh3en_M6P8y_GRnlNk57LsDQv6_-VYG",
   "date": "09.12.2026",
   "updated": "19:21 09.12.2026",
+  "v": 7
+ },
+ "5b5d033f4117877d6dec7e445090e65ac47ed688762e371aa73a0a2ac3274fee": {
+  "url": "https://api.loe.lviv.ua/media/6b1bfd617fc46_GPV-mobile.png",
+  "date": "11.12.2026",
+  "updated": "15:40 11.12.2026",
+  "v": 7
+ },
+ "b1f2ed04f3bbede48be64bd49597d5cd8c746260a266e6173a951e28a148b590": {
+  "url": "https://api.loe.lviv.ua/media/6b1bfd613e774_GPV.png",
+  "error": "горизонтальна картинка, очікую мобільну",
   "v": 7
  }
 }
