@@ -1,15 +1,4 @@
 {
- "34c532567de62625ee66ead8d0ee4f0eccf2c250a40f6b3a04ffdcaa34baed5a": {
-  "url": "https://cdn4.telesco.pe/file/P91PhhuuyGXLQOEv3-h_Du2LtHW9ul9TE954nV20ey5ztNrVgEZCOYZQzHzW1q3z4zlSf4qd2BVSOLHc5e7eT47dpMRQGIJukIr7HwqfiEe012lQJPvq6S-yvav6OKU9T0rFXA4Vm2RnzkIjSETxQK5U-xcWLzKmSBYgOFqXHkB",
-  "date": "09.12.2026",
-  "updated": "07:18 09.12.2026",
-  "v": 6
- },
- "57e9a90ad87620d32154fa2af6e621b659cb229cca5d10422c1517f4da204ac2": {
-  "url": "https://cdn4.telesco.pe/file/s6aYym0vuBS0kv0UWLbGEK3jVeJRGVR7E-7xudBIZaSEMRu_7EhSy1KiBuLxiowyDDu-LiihbYO3XYKvmWbu2jhSlkUm2DPDf_YGE9i33WfC7xJVqLzKv4jnv1mW5vxNlHmRWhsJBDxJrpfjGy0M8ZK1Jus83IDUUumhyFaQqKp",
-  "error": "мало вдалих прочитань: 2160/150: карток 0 з 6, за підписами: підписи груп [] (колонка 1: ЗМІНИ ВІНА | ПРО ГРАФІКИ | Якщо черга змінил | повідомлення | Нагадування в зас | за 10-20 хв до вимі | ЛЬВІВОБ",
-  "v": 7
- },
  "003c6ac00ca20cf13457bcf0850e47cd55a701c6e1112482d1b8ca6c47b26bad": {
   "url": "https://cdn4.telesco.pe/file/rCLQlwdAmOeuPfNL3x3JqffelhqLTSDK6oTQ2-ESEjeOq4tw5oP2ibp_1XFmJ1aNd8n1J5q6LeLuOD-r4KfAr3AvtaEkT6QtF39KgTHyiELphbsB1jD6EooRt8SGYZFVKTVS8VF1wH8DuQ1ZiWDI7a9Vb_XjrfKBo6d3rsR2aAE",
   "date": "09.12.2026",
@@ -164,6 +153,17 @@
   "url": "https://cdn4.telesco.pe/file/acjtux8Zz71fq1sVGefMS2Q4voeJNA-_jmo--b25L7v4gBS7fZgrT0gUU7pmMMhIQ9QuB_RMZMk6XDEMsBBo2XnyXEN-n_1_kZCWeD8soQJM3uXRERK5KCw1EZoXwfEucCsjihTzgVLnDlG2Knp9yTR8NyvUigClq-twd-Yh6sR",
   "date": "11.12.2026",
   "updated": "08:41 11.12.2026",
+  "v": 7
+ },
+ "e58e7738c0a0727aa827bd37f3115aff6f0bdd6cdb3bcde141450d871df462e6": {
+  "url": "https://api.loe.lviv.ua/media/6b1bbeae3288f_GPV-mobile.png",
+  "date": "11.12.2026",
+  "updated": "11:13 11.12.2026",
+  "v": 7
+ },
+ "da0653b55a8922f624bbca344e44627bda0fb107ca012aa79f43eb27d8a17991": {
+  "url": "https://api.loe.lviv.ua/media/6b1bbeadebdec_GPV.png",
+  "error": "горизонтальна картинка, очікую мобільну",
   "v": 7
  }
 }
