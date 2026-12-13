@@ -283,7 +283,10 @@ def format_post(s, f=TelegramFmt, changes=None, channel=False):
         lines += [f.italic(f"Інформація станом на {s['updated']}"), ""]
 
     blocks = []
-    for group in sorted(s["groups"], key=lambda g: tuple(map(int, g.split(".")))):
+    if s["groups"] and not any(s["groups"].values()):
+        # жодна група не має відключень — один рядок замість дванадцяти
+        blocks.append("\n".join(f.code(line) for line in ["Всі групи", "✅ Відключень немає"]))
+    for group in sorted(s["groups"], key=lambda g: tuple(map(int, g.split(".")))) if not blocks else []:
         block = [f"Група {group}"]
         intervals = s["groups"][group]
         if intervals:
