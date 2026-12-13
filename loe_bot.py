@@ -269,6 +269,9 @@ def footer(f):
             f"{f.logo('⚡️')} {f.channel(CHANNEL_MAIN)}"]
 
 
+COMBINE_FREE = 5  # з якої кількості груп без відключень об'єднувати їх в один блок
+
+
 def format_post(s, f=TelegramFmt, changes=None, channel=False):
     if s["kind"] == "text":
         return f.bold("⚡️ Львівобленерго") + "\n\n" + f.esc(s["text"])
@@ -283,18 +286,24 @@ def format_post(s, f=TelegramFmt, changes=None, channel=False):
         lines += [f.italic(f"Інформація станом на {s['updated']}"), ""]
 
     blocks = []
-    if s["groups"] and not any(s["groups"].values()):
-        # жодна група не має відключень — один рядок замість дванадцяти
-        blocks.append("\n".join(f.code(line) for line in ["Всі групи", "✅ Відключень немає"]))
-    for group in sorted(s["groups"], key=lambda g: tuple(map(int, g.split(".")))) if not blocks else []:
-        block = [f"Група {group}"]
+    order = sorted(s["groups"], key=lambda g: tuple(map(int, g.split("."))))
+    free = [g for g in order if not s["groups"][g]]
+    combine = len(free) >= COMBINE_FREE
+    for group in order:
         intervals = s["groups"][group]
+        if not intervals and combine:
+            continue
+        block = [f"Група {group}"]
         if intervals:
             for start, end in intervals:
                 block.append(f"{start} — {end} ({duration(start, end)})")
         else:
             block.append("✅ Відключень немає")
         blocks.append("\n".join(f.code(line) for line in block))
+    if combine:
+        # 5+ груп без відключень — один спільний блок у кінці
+        head = "Всі групи" if len(free) == len(order) else "Групи " + ", ".join(free)
+        blocks.append("\n".join(f.code(line) for line in [head, "✅ Відключень немає"]))
     lines.append("\n\n".join(blocks))
     lines.append("")
 
