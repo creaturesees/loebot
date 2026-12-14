@@ -1,21 +1,4 @@
 {
- "9f615b7438696dec423c4806e11d133fc3fa21337231a6237aec8890947852ad": {
-  "url": "https://api.loe.lviv.ua/media/6b1d37fd2799e_GPV.png",
-  "error": "горизонтальна картинка, очікую мобільну",
-  "v": 7
- },
- "cf5b1813cad13650990d652d0eded1f1129851a07787f4c5c64135e68e93de40": {
-  "url": "https://cdn4.telesco.pe/file/bR8zulWwHXDsS-Qtpnj_r6hLmsC5-730YyPQGJi5w8EEh5UX7KW1INFFNzB0ZAqWpqpUiER99qXrfpc3G2o1Sa7XEB90t6VZiCqtv5dJIScmHbHGpCeJcI-5Vs5_hkILL_bgHvxIA5iqCzCd59CvA8G9_KuGtqDHIPsQs6c6rYK",
-  "date": "11.12.2026",
-  "updated": "20:45 10.12.2026",
-  "v": 7
- },
- "b34d93466ce38f3e3d017ad6abbfabe2d9ca0cd7341b68f1bf1933e2ed9ca47d": {
-  "url": "https://api.loe.lviv.ua/media/6b1d587eec4e2_GPV-mobile.png",
-  "date": "12.12.2026",
-  "updated": "16:21 12.12.2026",
-  "v": 7
- },
  "6803f4311526833266f1d6ffa20f233943cc5e19be5c33b68f6e72f3e4161307": {
   "url": "https://api.loe.lviv.ua/media/6b1d587eb066c_GPV.png",
   "error": "горизонтальна картинка, очікую мобільну",
@@ -165,6 +148,23 @@
   "url": "https://cdn4.telesco.pe/file/C3hXzhLSpwNRTk0lZiYL50kQz4jFKlakbszCaT6DFpO_EQuQTHxPxNKLB2n9nuswLEWhOQlV2jOpdliL5Cw9wF2usJapTKSom3NjicRKeU3Mjdx4tn9D8qlAukz4xi8HYPKBD2sLlZ6q9jw03TGtEFa806IXFQCxMA1de9dA6Q2",
   "date": "14.12.2026",
   "updated": "20:41 13.12.2026",
+  "v": 7
+ },
+ "a43340332833d2dff462ee07b899dc4110fcdac0e08334ccd9486b46ece53e9f": {
+  "url": "https://api.loe.lviv.ua/media/6b1f8d6c6e46b_GPV-mobile.png",
+  "date": "14.12.2026",
+  "updated": "08:31 14.12.2026",
+  "v": 7
+ },
+ "5fc4c77dc96d067c4bef2447a804f59b8544e6b1245e0cb40a167c857c22818b": {
+  "url": "https://api.loe.lviv.ua/media/6b1f8d6c2eaee_GPV.png",
+  "error": "горизонтальна картинка, очікую мобільну",
+  "v": 7
+ },
+ "48e228636406d0789114b77f0914d4ea1e6e8619de6b55e38f2545373b6a1f54": {
+  "url": "https://cdn4.telesco.pe/file/nP722ea5ds51W-fzs381r4kGDPXviDyVbsjsNR1CUJtf_zajsSrs2IPkfqfTpLykH3YP-nuGbt0uCzwFwn4h79ao4o2x2Yn4mr_0la6axKTZqQEd5jRikNDPphxN2wE97tKUmVJe9LRjuKQAtyt6tpwhXSKMsq98rLqRJdYAn3U",
+  "date": "14.12.2026",
+  "updated": "08:31 14.12.2026",
   "v": 7
  }
 }
