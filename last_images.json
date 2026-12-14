@@ -1,21 +1,4 @@
 {
- "e55ba4c29c59ee562105fde892bb4781e498046bef70d2dd3d722d7cbbd012f2": {
-  "url": "https://api.loe.lviv.ua/media/6b1dadfb145e2_GPV.png",
-  "error": "горизонтальна картинка, очікую мобільну",
-  "v": 7
- },
- "6415aab45b7ac90cf73208e3dfa6baffafec6c9dc9882230655881a8429d73ec": {
-  "url": "https://cdn4.telesco.pe/file/N5QbqLrMyJpE7v5OkK6orEEqQglG5DhnICcO9Y2IDIpP7YEoVRI_Ls7zvWTXY1tVRX7YISta4VBcwzqXXTDIbZCYNuIqiRN7AvBNFAZLrziBJGxqne-tabMPr1QvgBg9r6WSBaMqgzm-Znn0CKOkRxN_GkIFWK5DiNL--9jMbWT",
-  "date": "13.12.2026",
-  "updated": "22:26 12.12.2026",
-  "v": 7
- },
- "3036e487dbb8b7aa78dc75e1b048d632fafc9d2da8ce448721ac76fb4bfad1e9": {
-  "url": "https://cdn4.telesco.pe/file/BmCA9vYDe7YjuQhEY7zahb1_U5r7gzY_CSmASDNSdZWBP1F__l9b8ViQxc2e-Nc2z3hMnZD2v_XLsmfNJRrOsPZmHb0jcHy3ZJ6W34wYY4-9JY6SG3mJOTz6BXK9-G8YMV21yiKBiegLSPG5F2aMfLrZsseHas13W12boyMd4zH",
-  "date": "11.12.2026",
-  "updated": "08:41 11.12.2026",
-  "v": 7
- },
  "de9ef29f26a49f5462715cd88d756961da3e9cd2f742eafd9554921bf5f2cf4e": {
   "url": "https://api.loe.lviv.ua/media/6b1e30558f08a_GPV-mobile.png",
   "date": "13.12.2026",
@@ -164,6 +147,22 @@
  "5efa7dc83682c25b9788e3d85c83f401136ef28f6bae1cbdd1b865488e655d70": {
   "url": "https://api.loe.lviv.ua/media/6b2010cc002ea_GPV.png",
   "error": "горизонтальна картинка, очікую мобільну",
+  "v": 7
+ },
+ "d4d2eb859cded0a2540801d16b3d989364b3fc461d32969c577c354d1d1fc06f": {
+  "url": "https://api.loe.lviv.ua/media/6b201208aaab9_GPV-mobile.png",
+  "date": "14.12.2026",
+  "updated": "17:57 14.12.2026",
+  "v": 7
+ },
+ "08b55b4398f82791f28d0f338d1f863e1acd197d98f1d5e8ab370f8743cbe0d2": {
+  "url": "https://api.loe.lviv.ua/media/6b2012086324d_GPV.png",
+  "error": "горизонтальна картинка, очікую мобільну",
+  "v": 7
+ },
+ "97dc4d25808b5d98af720eef458bf799f8c6dd430ce1e37e056c55323d5f103a": {
+  "url": "https://cdn4.telesco.pe/file/PJgl1bFp0Y5msjur1klfAfKZttR4kKd7R-FBGd8nQkU0RX-r8grVL4NzjmrDYippvFqKd5-aHwbcAjCUFiMDfeQM4EWfvsop4gAvnHC4tn2l-uezgXqD6oqQl9RA3gG_GOnvsHiYuCfBZ3f_dogOItjOtrADTQFZWUf-ibJS_31",
+  "error": "прочитання не збіглися",
   "v": 7
  }
 }
