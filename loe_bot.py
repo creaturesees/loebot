@@ -269,6 +269,11 @@ def footer(f):
             f"{f.logo('⚡️')} {f.channel(CHANNEL_MAIN)}"]
 
 
+def show_time(t):
+    """24:00 у постах показуємо як 00:00."""
+    return "00:00" if t == "24:00" else t
+
+
 COMBINE_FREE = 5  # з якої кількості груп без відключень об'єднувати їх в один блок
 
 
@@ -296,7 +301,7 @@ def format_post(s, f=TelegramFmt, changes=None, channel=False):
         block = [f"Група {group}"]
         if intervals:
             for start, end in intervals:
-                block.append(f"{start} — {end} ({duration(start, end)})")
+                block.append(f"{show_time(start)} — {show_time(end)} ({duration(start, end)})")
         else:
             block.append("✅ Відключень немає")
         blocks.append("\n".join(f.code(line) for line in block))
