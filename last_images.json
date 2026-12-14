@@ -1,21 +1,4 @@
 {
- "6803f4311526833266f1d6ffa20f233943cc5e19be5c33b68f6e72f3e4161307": {
-  "url": "https://api.loe.lviv.ua/media/6b1d587eb066c_GPV.png",
-  "error": "горизонтальна картинка, очікую мобільну",
-  "v": 7
- },
- "8690e83c6a5283161f8edaebfc7630754cd55e93a1cff9507298b63bdce4733f": {
-  "url": "https://cdn4.telesco.pe/file/DACiRTUo7AslH9Y5cuYrPvV2PYyUvHFogIjf73P7S02mHdVa4DZiX4Hu3iiPWasnT4qlf1MdltJ6MuJQYMhyFNfcxiQibMZuqysyaossKAEF0OWDiQGwBtDTJ8u6M8CbkB_cXHbxMqqRb8bH7hLR8-p39N0QsGCHqDzhBcu0uda",
-  "date": "11.12.2026",
-  "updated": "06:30 11.12.2026",
-  "v": 7
- },
- "8d3c4eda0648c977ad889575d8edf387a5e3f4fbb6f95c3f187bf83df751b26b": {
-  "url": "https://api.loe.lviv.ua/media/6b1d669900b4d_GPV-mobile.png",
-  "date": "12.12.2026",
-  "updated": "17:21 12.12.2026",
-  "v": 7
- },
  "41640291416d7ab434e2772d8ffe42c83eefa080ac70dd0b35e01f642eddb156": {
   "url": "https://api.loe.lviv.ua/media/6b1d6698bd825_GPV.png",
   "error": "горизонтальна картинка, очікую мобільну",
@@ -165,6 +148,22 @@
   "url": "https://cdn4.telesco.pe/file/nP722ea5ds51W-fzs381r4kGDPXviDyVbsjsNR1CUJtf_zajsSrs2IPkfqfTpLykH3YP-nuGbt0uCzwFwn4h79ao4o2x2Yn4mr_0la6axKTZqQEd5jRikNDPphxN2wE97tKUmVJe9LRjuKQAtyt6tpwhXSKMsq98rLqRJdYAn3U",
   "date": "14.12.2026",
   "updated": "08:31 14.12.2026",
+  "v": 7
+ },
+ "54278d8c7291d5814665145483cf992591af1e88b61d01e8c47401f847d7ba0e": {
+  "url": "https://api.loe.lviv.ua/media/6b2000f94c796_GPV-mobile.png",
+  "date": "14.12.2026",
+  "updated": "16:44 14.12.2026",
+  "v": 7
+ },
+ "a2e878cd283c2cc1fb1feb1b9e5f15a6d099c2b1d5a0a9a604599a7a794d6e59": {
+  "url": "https://api.loe.lviv.ua/media/6b2000f910323_GPV.png",
+  "error": "горизонтальна картинка, очікую мобільну",
+  "v": 7
+ },
+ "9fd95485b211fb796b91e424eb6e1f28ba3096a45afb4768a81f92fe695429cf": {
+  "url": "https://cdn4.telesco.pe/file/UkDLbaE0-__F9IyuAb3QbJ8NSsTwe7H1fTFg1Qt4EaRu1z2MEjqofmiG4J1EmJ2OCfyGQQd8ke_lW3wNfG6QAKXdtoIviWX-qxqaPrv7oIs7ZkTuDXDLC17nU-2dyQzW2kuoHuvBLHIHiw8Bo_wxyFbgeF_tJQhvvFTxL2DPwrq",
+  "error": "прочитання не збіглися",
   "v": 7
  }
 }

@@ -1,10 +1,10 @@
 {
- "at": "2026-12-14T08:32:39+02:00",
+ "at": "2026-12-14T16:45:39+02:00",
  "date": "14.12.2026",
  "kind": "schedule",
  "target": "channel",
  "discord_mode": "noping",
- "quiet": true,
+ "quiet": false,
  "sent": {
   "bot": 0,
   "channel": 1,
