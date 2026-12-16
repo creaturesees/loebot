@@ -1,15 +1,4 @@
 {
- "6ba049645f6f9c8d5078485b4281e4148d0650e6c0123713208a17861b4d1671": {
-  "url": "https://api.loe.lviv.ua/media/6b210d7289647_GPV-mobile.png",
-  "date": "15.12.2026",
-  "updated": "11:50 15.12.2026",
-  "v": 7
- },
- "beee00b5d5b0faf6f22a6fa9272ce78a1ff9e518b9b22d252cc4b6938ce96f69": {
-  "url": "https://api.loe.lviv.ua/media/6b210d724adf1_GPV.png",
-  "error": "горизонтальна картинка, очікую мобільну",
-  "v": 7
- },
  "ee6f0be56ec9fc1f8934e62d31074388fba1746d8911d7c94433e8cf92dc6b23": {
   "url": "https://api.loe.lviv.ua/media/6b2116380d5b5_GPV-mobile.png",
   "date": "15.12.2026",
@@ -164,6 +153,17 @@
  },
  "7a35b16c232bd3b29f5885faac1edc484c366ef0f6856406f23863128e1ed5bd": {
   "url": "https://api.loe.lviv.ua/media/6b229c972143e_GPV.png",
+  "error": "горизонтальна картинка, очікую мобільну",
+  "v": 7
+ },
+ "ab079f749de83c95377c60af0f1227b7860915c25e2cfea354d0a4780f1a9bfd": {
+  "url": "https://api.loe.lviv.ua/media/6b22b53c907c3_GPV-mobile.png",
+  "date": "16.12.2026",
+  "updated": "17:58 16.12.2026",
+  "v": 7
+ },
+ "401b1b99e2b370e2244fdeb9e198e8fefc2f32d09cca16893405cad8e4ffc8ad": {
+  "url": "https://api.loe.lviv.ua/media/6b22b53c4c0cf_GPV.png",
   "error": "горизонтальна картинка, очікую мобільну",
   "v": 7
  }
