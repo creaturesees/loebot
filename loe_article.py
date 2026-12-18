@@ -125,12 +125,18 @@ def main():
     now = datetime.now(acc.KYIV)
     cities = load_rows()
     print(f"Населених пунктів: {len(cities)}, адрес: {sum(len(v) for _, v in cities)}")
-    requests.post(f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage",
-                  json={"chat_id": CHAT_ID, "text": "🧪 Тест статей з аварійними. Варіант A — Markdown із таблицями:"}, timeout=30)
-    ok_a = all(send("markdown", t) for t in split_by_city(cities, build_markdown, now))
-    requests.post(f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage",
-                  json={"chat_id": CHAT_ID, "text": "🧪 Варіант B — розгортні блоки по населених пунктах:"}, timeout=30)
-    ok_b = all(send("html", t) for t in split_by_city(cities, build_html, now))
+    variant = os.environ.get("ARTICLE_VARIANT", "both").lower()
+    ok_a = ok_b = False
+    if variant in ("both", "a"):
+        if variant == "both":
+            requests.post(f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage",
+                          json={"chat_id": CHAT_ID, "text": "🧪 Варіант A — Markdown із таблицями:"}, timeout=30)
+        ok_a = all(send("markdown", t) for t in split_by_city(cities, build_markdown, now))
+    if variant in ("both", "b"):
+        if variant == "both":
+            requests.post(f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage",
+                          json={"chat_id": CHAT_ID, "text": "🧪 Варіант B — розгортні блоки по населених пунктах:"}, timeout=30)
+        ok_b = all(send("html", t) for t in split_by_city(cities, build_html, now))
     print("A:", "ok" if ok_a else "помилка", "| B:", "ok" if ok_b else "помилка")
     if not (ok_a or ok_b):
         sys.exit(1)

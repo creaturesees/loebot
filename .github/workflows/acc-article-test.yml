@@ -1,5 +1,10 @@
 name: Test accidents article
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      variant:
+        description: a, b або both
+        default: both
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -15,4 +20,5 @@ jobs:
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
           CHAT_ID: ${{ secrets.CHAT_ID }}
+          ARTICLE_VARIANT: ${{ inputs.variant }}
           ACC_CHANNEL_CITIES: ${{ vars.ACC_CHANNEL_CITIES }}
