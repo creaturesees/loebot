@@ -51,23 +51,48 @@ def md_cell(s):
 TOTAL = {"addr": 0, "cities": 0}
 
 
+DOT = {"emergency": "🔴", "possible": "🟠", "gav": "🟤", "sgav": "🟤"}
+
+
+def compress_houses(houses):
+    """1, 2, 3, 5, 7-А → 1–3, 5, 7-А (поспіль ідучі цілі номери стискаються)."""
+    out, run = [], []
+
+    def flush():
+        if len(run) >= 3:
+            out.append(f"{run[0]}–{run[-1]}")
+        else:
+            out.extend(str(x) for x in run)
+        run.clear()
+
+    for h in houses:
+        h = h.strip()
+        if h.isdigit() and run and int(h) == run[-1] + 1:
+            run.append(int(h))
+            continue
+        flush()
+        if h.isdigit():
+            run.append(int(h))
+        else:
+            out.append(h)
+    flush()
+    return ", ".join(out)
+
+
 def build_markdown(cities, now, part=None):
     today = now.date()
     out = ["# ⚠️ Аварійні відключення",
            f"*станом на {now.strftime('%H:%M %d.%m.%Y')}*"]
     if part:
         out.append(f"***Частина {part[0]} з {part[1]}***")
-    out += ["", f"**{TOTAL['addr']}** адрес у **{TOTAL['cities']}** населених пунктах", ""]
+    out += ["", f"**{TOTAL['addr']}** адрес у **{TOTAL['cities']}** населених пунктах · 🔴 аварійне · 🟠 можливе", ""]
     for city, rows in cities:
         out += [f"## {city} · {len(rows)}", "",
-                "| Вулиця | Будинки | Тип | Вимкнено | Увімкнуть |",
-                "|---|---|---|---|---|"]
+                "| Вулиця | Будинки | Час |",
+                "|---|---|---|"]
         for r in sorted(rows, key=lambda r: r["street"]):
-            kind = KIND.get(r["kind"], r["kind"])
-            if r.get("comment"):
-                kind += f" · {r['comment'][:40]}"
-            out.append(f"| **{md_cell(r['street'])}** | {md_cell(', '.join(r['houses']))} | {md_cell(kind)} "
-                       f"| {hm(r['from'], today)} | {hm(r['to'], today) if r.get('to') else '—'} |")
+            t = hm(r["from"], today) + "–" + (hm(r["to"], today) if r.get("to") else "?")
+            out.append(f"| {DOT.get(r['kind'], '⚪')} **{md_cell(r['street'])}** | {md_cell(compress_houses(r['houses']))} | {t} |")
         out.append("")
     out += ["---", "🆘 @lvivsosoutage", "⚡️ @lvivpoweroutage"]
     return "\n".join(out)
