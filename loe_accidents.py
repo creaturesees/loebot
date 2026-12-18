@@ -148,10 +148,12 @@ CHANNEL_CITIES = {c.strip() for c in os.environ.get("ACC_CHANNEL_CITIES", "").sp
 POSTED_FILE = "acc_posted.txt"
 
 
-def channel_caption(now, f, empty):
+def channel_caption(now, f, empty, part=None):
     import loe_bot as bot
     lines = [f.bold("⚠️ Аварійні відключення"),
              f.italic(f"станом на {now.astimezone(KYIV).strftime('%H:%M %d.%m.%Y')}")]
+    if part:  # (номер, усього) — коли картинок більше, ніж влазить в один альбом
+        lines.append(f"<b><i><u>Частина {part[0]} з {part[1]}</u></i></b>")
     if empty:
         lines += ["", f.esc("Зараз аварійних відключень немає ✅")]
     lines += ["", *bot.footer(f)]
@@ -159,10 +161,15 @@ def channel_caption(now, f, empty):
 
 
 def send_album(images, caption):
+    """caption — текст або функція (номер частини, усього частин) -> текст."""
     import loe_bot as bot
+    parts = (len(images) + 9) // 10
     for start in range(0, len(images), 10):
         chunk = images[start:start + 10]
-        cap = caption if start == 0 else ""
+        if callable(caption):
+            cap = caption(start // 10 + 1, parts)
+        else:
+            cap = caption if start == 0 else ""
         if len(chunk) == 1:
             data = {"chat_id": CHANNEL}
             if cap:
@@ -198,7 +205,8 @@ def post_channel(rows, now):
         return
     if rows:
         images = render_accidents(rows, datetime.now(KYIV).strftime("%Y-%m-%d"))
-        send_album(images, bot.plain_emoji(channel_caption(now, bot.TelegramFmt, False)))
+        send_album(images, lambda n, total: bot.plain_emoji(
+            channel_caption(now, bot.TelegramFmt, False, (n, total) if total > 1 else None)))
     else:
         text = channel_caption(now, bot.TelegramFmt, True)
         data = {"chat_id": CHANNEL, "text": text, "parse_mode": "HTML", "disable_web_page_preview": "true"}
