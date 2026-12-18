@@ -16,7 +16,7 @@ import requests
 import loe_accidents as acc
 
 BOT_TOKEN = os.environ.get("BOT_TOKEN", "")
-CHAT_ID = os.environ.get("CHAT_ID", "").split(",")[0].strip()
+CHAT_IDS = [c.strip() for c in os.environ.get("CHAT_ID", "").split(",") if c.strip()]
 LIMIT = 32000  # ліміт Telegram — 32 768 символів, лишаємо запас
 
 KIND = {
@@ -113,29 +113,37 @@ def split_by_city(cities, builder, now):
 
 
 def send(kind, text):
-    r = requests.post(f"https://api.telegram.org/bot{BOT_TOKEN}/sendRichMessage",
-                      json={"chat_id": CHAT_ID, "rich_message": {kind: text}}, timeout=60)
-    print(f"sendRichMessage ({kind}, {len(text)} символів): {r.status_code} {r.text[:300]}")
-    return r.ok
+    ok = True
+    for chat in CHAT_IDS:
+        r = requests.post(f"https://api.telegram.org/bot{BOT_TOKEN}/sendRichMessage",
+                          json={"chat_id": chat, "rich_message": {kind: text}}, timeout=60)
+        print(f"sendRichMessage ({kind}, {len(text)} символів) → чат №{CHAT_IDS.index(chat) + 1}: {r.status_code} {r.text[:120]}")
+        ok = ok and r.ok
+    return ok
+
+
+def note(text):
+    for chat in CHAT_IDS:
+        requests.post(f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage", json={"chat_id": chat, "text": text}, timeout=30)
 
 
 def main():
-    if not BOT_TOKEN or not CHAT_ID:
+    if not BOT_TOKEN or not CHAT_IDS:
         sys.exit("Немає BOT_TOKEN або CHAT_ID")
     now = datetime.now(acc.KYIV)
     cities = load_rows()
     print(f"Населених пунктів: {len(cities)}, адрес: {sum(len(v) for _, v in cities)}")
     variant = os.environ.get("ARTICLE_VARIANT", "both").lower()
     ok_a = ok_b = False
+    if variant == "a":
+        note("🧪 Тест: аварійні статтею (варіант A)")
     if variant in ("both", "a"):
         if variant == "both":
-            requests.post(f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage",
-                          json={"chat_id": CHAT_ID, "text": "🧪 Варіант A — Markdown із таблицями:"}, timeout=30)
+            note("🧪 Варіант A — Markdown із таблицями:")
         ok_a = all(send("markdown", t) for t in split_by_city(cities, build_markdown, now))
     if variant in ("both", "b"):
         if variant == "both":
-            requests.post(f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage",
-                          json={"chat_id": CHAT_ID, "text": "🧪 Варіант B — розгортні блоки по населених пунктах:"}, timeout=30)
+            note("🧪 Варіант B — розгортні блоки по населених пунктах:")
         ok_b = all(send("html", t) for t in split_by_city(cities, build_html, now))
     print("A:", "ok" if ok_a else "помилка", "| B:", "ok" if ok_b else "помилка")
     if not (ok_a or ok_b):
