@@ -1,15 +1,4 @@
 {
- "e1fc57a7a5ec3c63f599452954e711f836ef22a9bd9ed38d853994bb01d8451d": {
-  "url": "https://cdn4.telesco.pe/file/KtnkQ3LKBv66YZJXBlteUyT2F-F1Ko_kt7IgQSUu3vm92_pO4-Rnnecz_E80nUxsNwOEc7TB-EeVH4ZjR0JMvrCW8UodQJySVQ5ucTE9ZFiVhyRnDB4ebrE9gn6aXB73T33PuRFh3Z_LKj-7CmToo40NmiLgeqJmVStD7OGN62c",
-  "error": "прочитання не збіглися",
-  "v": 7
- },
- "15dee5e0087b07ed48a021f086c2a029826690f6f92b9b3c4f396d14ef50889f": {
-  "url": "https://cdn4.telesco.pe/file/qEridfrNDl5IaoSIAcBxR2UlnqWSkfBPL5APAK12YgWHo5lusLIwd6YtGxmW7iGycyf_eLyyvKEG8psRlw6F_mM0qctkROLcCdO468rSi4GelNUtErv2oeM0LWfuJ0ahyVpGm9eoVUGIuOUcXTOSIrgqFpstsQ27STmOChocN3r",
-  "date": "15.12.2026",
-  "updated": "14:54 15.12.2026",
-  "v": 7
- },
  "04599c36946215dd6fdd793ae8f9165dc06e21c7ba8ae806e8bef4fe35117488": {
   "url": "https://api.loe.lviv.ua/media/6b24e2e6d1140_GPV-mobile.png",
   "date": "18.12.2026",
@@ -164,6 +153,18 @@
  "a221297474f08eee01a6bd0be4e20d200754ce8ac2b57ea0ede2daf3223e39cd": {
   "url": "https://api.loe.lviv.ua/media/6b281e83b4c1c_GPV.png",
   "error": "горизонтальна картинка, очікую мобільну",
+  "v": 7
+ },
+ "e0e9c2f82396bd775404ae4d8d7babe2fface8c2eabef4c6aa543e5fc7ddc389": {
+  "url": "https://cdn4.telesco.pe/file/VbBCNaxntc1pf987i0kv7sgcnwfhbcC5xV6I2eYqKb0mZpi12G4OtR4Y8JpPcenlBWWgQ7VAkn8Ktf-oH47ztdXaPqneEWRSf2vkbIWwl9rSous0gUnCOw_-466Jkh7qXL1rl7NxBIk8-SH8GMrqkO7-WSSGsvxdttmskSpACXd",
+  "date": "18.12.2026",
+  "updated": "08:15 18.12.2026",
+  "v": 7
+ },
+ "f9e72480f2e8ea9ccbe5b4c8e5e1bf4e7b6de5088a7a1fc6c486a67e33052d42": {
+  "url": "https://cdn4.telesco.pe/file/LzIIPtPhlbH5u-tfnMALgYn5x6DQP-paB2rIhJfjuKpEWqMhMmjQ3GGNoi5y-aouDalbggTy7ivPZlpVLdIRW7k5jLhfVN2lW0FYRguaLIVSuP-clbB1lNtzsCviNNU33RtQ3v4AdG2v3mxNbGGqvoSYL3KsK2gS-fQUMnHNdyU",
+  "date": "21.12.2026",
+  "updated": "20:29 20.12.2026",
   "v": 7
  }
 }
