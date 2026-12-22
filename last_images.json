@@ -1,10 +1,4 @@
 {
- "535f869992e0f26ee2ef3f5a476a6a2e6d90a32a3f74151aa8dd65192c957375": {
-  "url": "https://api.loe.lviv.ua/media/6b26bf6b51448_GPV-mobile.png",
-  "date": "20.12.2026",
-  "updated": "19:31 19.12.2026",
-  "v": 7
- },
  "df808b63651be914d76b7dce033ce17969b765afc6010043eaab87005a6f667d": {
   "url": "https://api.loe.lviv.ua/media/6b26bf6b17c29_GPV.png",
   "error": "горизонтальна картинка, очікую мобільну",
@@ -165,6 +159,12 @@
  "b675366c0cb7e295dc4d2a4fdce80bee5f6df0359a71e2ee0bd8585c2c54aac0": {
   "url": "https://api.loe.lviv.ua/media/6b2abe9e295e1_GPV.png",
   "error": "горизонтальна картинка, очікую мобільну",
+  "v": 7
+ },
+ "e3ebc8f03cef612339e8285d7cd76b82bcd2de6eb90bd75f5b6247e435fd25c3": {
+  "url": "https://cdn4.telesco.pe/file/ZZumgssikuhHrK9b0bYNYJnSyCh8AyrP96fcYNDJNGVD3pW_s8PYK0QjTSz5OR0DUfaUSVkpYUaaafutyTt6hSbdk9aZ3tz_bWx-7ZARV64v8tL-6nFH30wZWJrElZu0LdClKjI2YhuvMNJXG1ye9gGeF_M5qeuL5NUQiGZ8w_3",
+  "date": "23.12.2026",
+  "updated": "20:16 22.12.2026",
   "v": 7
  }
 }
