@@ -1,16 +1,4 @@
 {
- "933a82e5ddb1cb7e02eae41152d42cc729a789134a415a9df7cc1dcbcf5d5c27": {
-  "url": "https://cdn4.telesco.pe/file/DbmgVvwEmbTARo4-RuW1W96Gp9x6TtaCl62BuS9FaOH4OwhRZsioOWuGTYum0TkvUzH6_Lzdf7loUnm6WBu5tgDi1IKEQdm9Wo1BhjLMewFnJWd_VcxN9j84jPsxXxBs_IRrzuPMnV7AoCITWs6Uwh9vbMuGyGjTvsjSCX_w2ha",
-  "date": "18.12.2026",
-  "updated": "21:33 17.12.2026",
-  "v": 7
- },
- "bcd236b5cc29d1d4f947dad516de4ef0cb12121a31554e9597b2a53226e00e45": {
-  "url": "https://api.loe.lviv.ua/media/6b27bdfb976a4_GPV-mobile.png",
-  "date": "20.12.2026",
-  "updated": "13:37 20.12.2026",
-  "v": 7
- },
  "7427ad155a085ccdcdedb075e2283192afe72c65459827042677361a42b349d5": {
   "url": "https://api.loe.lviv.ua/media/6b27bdfb617a6_GPV.png",
   "error": "горизонтальна картинка, очікую мобільну",
@@ -165,6 +153,17 @@
  "95d49a4cca6c5b01dd0c21b1f187efa8a9493efe1f661b38bde9f1f1123988d9": {
   "url": "https://api.loe.lviv.ua/media/6b2bb97679d9c_GPV.png",
   "error": "горизонтальна картинка, очікую мобільну",
+  "v": 7
+ },
+ "9f78c5f7385f43a75174c8e56ded3f65687f7bca7ea3d51abea53d9d10d60300": {
+  "url": "https://cdn4.telesco.pe/file/ZBUKkgsTWL2of0BWFUSeukbpx2DO16NBkmjerS1KesfMFb9PCSQaX59y4T58UvhTcYS8q4lOVynQVv4wHR--WTuLjQeUxFVHR1lU-oTPRUbi8TgLbtwIRpeUK4AlGaTXWH_a1FpTmjSBeCg1wQx_ULTrpdo5o2id0rjnINkpAj0",
+  "date": "20.12.2026",
+  "updated": "19:31 19.12.2026",
+  "v": 7
+ },
+ "016938b0dde29929d5a94ac3e72c2cf18f3a0a105fa1da6722e3af17e4557931": {
+  "url": "https://cdn4.telesco.pe/file/F_oaXqfJUtZqyEVrNipbEn1iaxGR3Gnlci_sWXd91VVfc_rfMWkN9-5l90xE2skKanwveLtj5PzILh8h8y0sIASkmX25lSL6POFe215_kt6vbWsNUHBva6xpwtHtiWNnpKv5y42POrNwaeE3G4QnrKMDwLS8qhs8HvIN3c-NNgh",
+  "error": "мало вдалих прочитань: 2160/150: карток 0 з 6, за підписами: підписи груп [] (колонка 1: .о | Мої рахунки у «Льв | Люба теща | і | ї | Гараж | чив | Ф | У ДН); 1620/150: карток 0 з 6, за підписами: пі",
   "v": 7
  }
 }
