@@ -1,9 +1,4 @@
 {
- "a221297474f08eee01a6bd0be4e20d200754ce8ac2b57ea0ede2daf3223e39cd": {
-  "url": "https://api.loe.lviv.ua/media/6b281e83b4c1c_GPV.png",
-  "error": "горизонтальна картинка, очікую мобільну",
-  "v": 7
- },
  "e0e9c2f82396bd775404ae4d8d7babe2fface8c2eabef4c6aa543e5fc7ddc389": {
   "url": "https://cdn4.telesco.pe/file/VbBCNaxntc1pf987i0kv7sgcnwfhbcC5xV6I2eYqKb0mZpi12G4OtR4Y8JpPcenlBWWgQ7VAkn8Ktf-oH47ztdXaPqneEWRSf2vkbIWwl9rSous0gUnCOw_-466Jkh7qXL1rl7NxBIk8-SH8GMrqkO7-WSSGsvxdttmskSpACXd",
   "date": "18.12.2026",
@@ -164,6 +159,11 @@
  "367294e65c36f954a777d957b9b20079100063a50f0c068c33dc420417f7c3e5": {
   "url": "https://api.loe.lviv.ua/media/6b2bd4a4115f6_GPV.png",
   "error": "горизонтальна картинка, очікую мобільну",
+  "v": 7
+ },
+ "34f05e46d369e946576a5641546af99ae7823b79eccaaa7a1476ce07575de89f": {
+  "url": "https://cdn4.telesco.pe/file/Qt9bqiD0tLBv71thrbtPJ2IO1HzupXK8_7dgC0-Wvn6GV2YoIMb6OAllWYcemX3YmmlLP9v97AQgdfV4dMfWzjxL4q0XzW6aalFcOAynPAG1VFz9oiUYCnxFp4GMGzzBwl_j6rvY5yjSncwsNZVg6Cnhys-hTArnqsb2m0WzkXN",
+  "error": "мало вдалих прочитань: 2160/150: карток 0 з 6, за підписами: підписи груп [] (колонка 1: Адресні повідом. | «Львівобленерго» | Бізнес» НЕ надс | впровадження оп! | 7 ромпіоздопіНе | . Арр 510ге | ре с",
   "v": 7
  }
 }
